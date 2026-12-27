@@ -45,7 +45,8 @@ h1{font:700 28px/1.2 Cinzel,Georgia,serif;margin:4px 0 14px}
 .slot.r{grid-template-columns:minmax(0,1fr) 44px;text-align:right}
 .slot[aria-selected=true]{background:linear-gradient(90deg,rgba(232,182,90,.14),transparent);border-radius:8px;box-shadow:inset 0 0 0 1px var(--gold2)}
 .slot.r[aria-selected=true]{background:linear-gradient(270deg,rgba(232,182,90,.14),transparent)}
-.ico{width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:radial-gradient(circle at 50% 30%,#3b301c,#14110b);display:grid;place-items:center;font:700 12px Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.04em}
+.ico{width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:radial-gradient(circle at 50% 30%,#3b301c,#14110b);display:grid;place-items:center}
+.ico svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tx{display:flex;flex-direction:column;min-width:0}
 .nm{font-weight:600;color:#cfe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -357,11 +358,32 @@ pre: [
 const TABS = [{id:"pre", label:"Pre-raid", sub:"no raid items"}, {id:"p1", label:"Phase 1", sub:"with raid loot"}];
 const LEFT = ["Head","Neck","Shoulders","Back","Chest","Wrists","Main hand","Ranged"];
 const RIGHT = ["Hands","Waist","Legs","Feet","Ring 1","Ring 2","Trinket 1","Trinket 2"];
-const SHORT = {Head:"HD",Neck:"NK",Shoulders:"SH",Back:"BK",Chest:"CH",Wrists:"WR","Main hand":"MH",Ranged:"RG",Hands:"HN",Waist:"WS",Legs:"LG",Feet:"FT","Ring 1":"R1","Ring 2":"R2","Trinket 1":"T1","Trinket 2":"T2"};
+// Original line drawings, one per slot. Not game art.
+const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const RING = svg('<circle cx="12" cy="14" r="6"/><path d="M12 3.5 14 6.5 12 8.5 10 6.5z"/>');
+const TRINKET = svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v2.5M12 17.5V20M4 12h2.5M17.5 12H20"/>');
+const ICON = {
+  Head: svg('<path d="M5 14a7 7 0 0 1 14 0v3H5z"/><path d="M12 7v10M5 17h14"/>'),
+  Neck: svg('<path d="M5 4c2 5 12 5 14 0"/><circle cx="12" cy="14.5" r="4"/>'),
+  Shoulders: svg('<path d="M3 17c0-6 3-10 9-10s9 4 9 10z"/><path d="M7 17v-4M12 17v-6M17 17v-4"/>'),
+  Back: svg('<path d="M8 3h8l2 17-6-3-6 3z"/><path d="M12 3v14"/>'),
+  Chest: svg('<path d="M9 3 4 6l1 5 2-1v11h10V10l2 1 1-5-5-3c-.5 1.5-1.5 2-3 2S9.5 4.5 9 3z"/>'),
+  Wrists: svg('<rect x="5" y="8" width="14" height="8" rx="2"/><path d="M9 8v8M15 8v8"/>'),
+  "Main hand": svg('<path d="M12 2.5 14 15h-4z"/><path d="M8 15h8"/><path d="M11 15v5.5h2V15"/>'),
+  Ranged: svg('<path d="M12 3c-3 0-4.5 3.5-4.5 8 0 4.5 2.5 6.5 4.5 10 2-3.5 4.5-5.5 4.5-10 0-4.5-1.5-8-4.5-8z"/><path d="M12 6v11"/>'),
+  Hands: svg('<rect x="7" y="11" width="10" height="10" rx="2.5"/><rect x="7.5" y="5" width="2.2" height="6" rx="1.1"/><rect x="10.4" y="3.5" width="2.2" height="7.5" rx="1.1"/><rect x="13.3" y="4.5" width="2.2" height="6.5" rx="1.1"/><path d="M7 15.5 4.5 13.5"/>'),
+  Waist: svg('<rect x="2" y="9" width="20" height="6" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1"/>'),
+  Legs: svg('<path d="M6 3h12l1 18h-4.5L12 11l-2.5 10H5z"/>'),
+  Feet: svg('<path d="M8 3h6v10l6 2.5V20H5v-6l3-1z"/>'),
+  "Ring 1": RING,
+  "Ring 2": RING,
+  "Trinket 1": TRINKET,
+  "Trinket 2": TRINKET
+};
 const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","Barrow"],["Blackrock Depths","BRD"],["Blackrock Spire","BRS"],["Dire Maul","DM"],["Stratholme","Strat"],["Scholomance","Scholo"],["Blackmaw","Blackmaw"],["Maraudon","Maraudon"],["Onyxia","Onyxia"],["Thousand Needles","Needles"]];
 const FOOT = {
-  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only). Slot codes stand in for item icons. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate.",
-  pre: "Sources: Classic WoW Forever and SixtySim (sims); Coach Carry and RankedBoost (lists). Not used: Wowhead, Method, Mobalytics, Timesaver and ConquestCapped, for the same reasons as Phase 1. SixtySim's pre-raid labels conflict, so its picks carry that caveat. Off-hand is not shown because only RankedBoost lists one. Slot codes stand in for item icons. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate."
+  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only). Slot icons are original drawings, not game art. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate.",
+  pre: "Sources: Classic WoW Forever and SixtySim (sims); Coach Carry and RankedBoost (lists). Not used: Wowhead, Method, Mobalytics, Timesaver and ConquestCapped, for the same reasons as Phase 1. SixtySim's pre-raid labels conflict, so its picks carry that caveat. Off-hand is not shown because only RankedBoost lists one. Slot icons are original drawings, not game art. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate."
 };
 const state = {tab:"p1", src:{p1:"all", pre:"all"}, slot:{p1:"Head", pre:"Head"}, max:15};
 
@@ -522,7 +544,7 @@ function slotView(t, slot){
 
 function slotBtn(t, slot, right){
   const v = slotView(t, slot);
-  const ico = `<span class="ico">${esc(SHORT[slot])}</span>`;
+  const ico = `<span class="ico">${ICON[slot]}</span>`;
   const tx = `<span class="tx"><span class="nm">${esc(v.name || "—")}</span><span class="meta">${esc(v.drop || "source not given")}</span><span class="badges">${v.badges}</span></span>`;
   return `<button class="slot${right ? " r" : ""}" data-slot="${esc(slot)}" aria-selected="${state.slot[t] === slot}">${right ? tx + ico : ico + tx}</button>`;
 }
