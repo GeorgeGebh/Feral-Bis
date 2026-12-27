@@ -47,6 +47,8 @@ h1{font:700 28px/1.2 Cinzel,Georgia,serif;margin:4px 0 14px}
 .slot.r[aria-selected=true]{background:linear-gradient(270deg,rgba(232,182,90,.14),transparent)}
 .ico{width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:radial-gradient(circle at 50% 30%,#3b301c,#14110b);display:grid;place-items:center}
 .ico svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico img{width:28px;height:28px;border-radius:4px;display:block}
+.card .n a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint)}
 .tx{display:flex;flex-direction:column;min-width:0}
 .nm{font-weight:600;color:#cfe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -380,9 +382,23 @@ const ICON = {
   "Trinket 1": TRINKET,
   "Trinket 2": TRINKET
 };
+// Wowhead item IDs (from the Wowhead URLs). icon = Icy Veins' icon file, where known.
+const ITEMS = {
+  "Thaloruun, Crown of the Wild King": {id: 278488, icon: "7813852.webp"},
+  "Sorlandris": {id: 278477, icon: "7957678.webp"},
+  "Gloves of Stolen Divinity": {id: 280209, icon: "132959.webp"},
+  "Band of Fallen Ambition": {id: 280212, icon: "133427.webp"},
+  "Worldspine Maul": {id: 278427, icon: "7957559.webp"},
+  "Locket of Forbidden Love": {id: 279498},
+  "Talons of the Iron Raven": {id: 279503}
+};
+function nameLink(n){
+  const it = n ? ITEMS[n] : null;
+  return it && it.id ? `<a href="https://www.wowhead.com/forever/item=${it.id}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n || "—");
+}
 const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","Barrow"],["Blackrock Depths","BRD"],["Blackrock Spire","BRS"],["Dire Maul","DM"],["Stratholme","Strat"],["Scholomance","Scholo"],["Blackmaw","Blackmaw"],["Maraudon","Maraudon"],["Onyxia","Onyxia"],["Thousand Needles","Needles"]];
 const FOOT = {
-  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only). Slot icons are original drawings, not game art. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate.",
+  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only). Icons: items with a known Icy Veins icon show it; other slots use original drawings. Item names link to Wowhead by item ID. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate.",
   pre: "Sources: Classic WoW Forever and SixtySim (sims); Coach Carry and RankedBoost (lists). Not used: Wowhead, Method, Mobalytics, Timesaver and ConquestCapped, for the same reasons as Phase 1. SixtySim's pre-raid labels conflict, so its picks carry that caveat. Off-hand is not shown because only RankedBoost lists one. Slot icons are original drawings, not game art. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate."
 };
 const state = {tab:"p1", src:{p1:"all", pre:"all"}, slot:{p1:"Head", pre:"Head"}, max:15};
@@ -544,7 +560,8 @@ function slotView(t, slot){
 
 function slotBtn(t, slot, right){
   const v = slotView(t, slot);
-  const ico = `<span class="ico">${ICON[slot]}</span>`;
+  const it = v.name ? ITEMS[v.name] : null;
+  const ico = `<span class="ico">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}</span>`;
   const tx = `<span class="tx"><span class="nm">${esc(v.name || "—")}</span><span class="meta">${esc(v.drop || "source not given")}</span><span class="badges">${v.badges}</span></span>`;
   return `<button class="slot${right ? " r" : ""}" data-slot="${esc(slot)}" aria-selected="${state.slot[t] === slot}">${right ? tx + ico : ico + tx}</button>`;
 }
@@ -618,7 +635,7 @@ function consensusPanel(t, slot){
   const top = c.best ? dropFor(t, slot, c.best) : null;
   const others = Object.entries(c.groups).filter(([n]) => n !== c.best).sort((a, b) => b[1].length - a[1].length);
   let h = `<div class="phead"><h3>${esc(slot)}</h3><span class="hr">${c.count}/${c.n} sources agree</span></div>`;
-  h += `<div class="card"><div class="k">Best estimate</div><div class="n">${esc(c.best || "—")}</div>` +
+  h += `<div class="card"><div class="k">Best estimate</div><div class="n">${nameLink(c.best)}</div>` +
        `<div class="d">${top ? esc(top.src) + " · " : ""}${c.count} of ${c.n} sources pick this</div></div>`;
   if (diffs.ups.length){
     h += `<div class="card up"><div class="k">Upgrade</div><div class="d">Sims rate these above the best estimate</div>` +
@@ -665,7 +682,7 @@ function sourcePanel(t, slot, sel){
   const hasNum = d.alts.some(a => a[1] != null);
   const drop = d.src || (dropFor(t, slot, d.top) || {}).src || "source not given";
   let h = `<div class="phead"><h3>${esc(slot)}</h3><span class="hr">${ups.length ? ups.length + (ups.length > 1 ? " upgrades" : " upgrade") : "no upgrade"} · ${d.alts.length} alternative${d.alts.length === 1 ? "" : "s"}</span></div>`;
-  h += `<div class="card"><div class="k">${esc(S.short)} #1</div><div class="n">${esc(d.top)}</div>` +
+  h += `<div class="card"><div class="k">${esc(S.short)} #1</div><div class="n">${nameLink(d.top)}</div>` +
        `<div class="d">${esc(drop)} · ${c.groups[d.top].length} of ${c.n} sources pick this</div></div>`;
   if (ups.length){
     h += `<div class="card up"><div class="k">Upgrade</div><div class="d">Runners-up this sim rates above #1</div>` +
