@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever Feral Druid DPS BiS, every source</title>
+<style>
+:root{
+  --bg:#0c0b09; --panel:#16140f; --panel2:#1d1a14; --line:#3a3226;
+  --text:#efe7d6; --muted:#a79c86; --faint:#6f6553;
+  --gold:#e6b656; --gold2:#b8862f; --green:#8fd694; --red:#e8726a; --amber:#f0c25a; --up:#9ee6a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background-image:radial-gradient(1200px 500px at 50% -120px,#2a2112 0%,transparent 70%);min-height:100vh}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 16px 60px}
+header{display:grid;grid-template-columns:1fr minmax(260px,380px);gap:20px;align-items:end;margin-bottom:6px}
+.kicker{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin:0 0 6px}
+h1{font:600 30px/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px}
+.lede{color:var(--muted);margin:0;max-width:72ch}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:13px;margin:0}
+.note b{color:var(--text)}
+.tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit}
+.tab[aria-selected=true]{color:#120e06;background:var(--gold);border-color:var(--gold);font-weight:600}
+.srcbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+.chip small{color:var(--faint);margin-left:6px}
+.chip[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.srcmeta{color:var(--muted);font-size:13px;margin:4px 0 16px;min-height:20px}
+.srcmeta a,.sec a{color:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:18px;align-items:start}
+.window{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slot{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px;min-height:66px}
+.slot:hover{border-color:#5a4c36}
+.slot[aria-selected=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.slot .sl{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.slot .it{font-weight:600}
+.slot .by{color:var(--faint);font-size:12px}
+.agree{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid;text-transform:none;letter-spacing:0}
+.ag-all{color:var(--green);border-color:#3c6b41}
+.ag-most{color:var(--amber);border-color:#7a5e22}
+.ag-split{color:var(--red);border-color:#7a3430}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:12px}
+.panel h2{font:600 20px Georgia,serif;margin:0 0 4px}
+.panel .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.pick{background:var(--panel2);border:1px solid var(--gold2);border-radius:10px;padding:12px;margin-bottom:12px}
+.pick .lbl{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.pick .nm{font-size:17px;font-weight:600;margin-top:2px}
+.pick .by{color:var(--muted);font-size:13px;margin-top:3px}
+.controls{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--muted);font-size:13px}
+.controls input{accent-color:var(--gold);flex:1}
+.alts{list-style:none;padding:0;margin:0}
+.alts li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 2px;border-top:1px solid var(--line)}
+.alts .n{font-weight:500}
+.alts .d{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.alts .s{grid-column:1/-1;color:var(--faint);font-size:12px}
+.tag{font-size:11px;padding:0 6px;border-radius:999px;border:1px solid var(--line);margin-left:4px;color:var(--muted);white-space:nowrap}
+.tag.up{color:var(--up);border-color:#3a6a40}
+.neg{color:var(--red)}
+.pos{color:var(--up)}
+.others{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.others td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top}
+.others td:first-child{color:var(--muted);width:34%}
+.others .same{color:var(--green)}
+.others .diff{color:var(--text)}
+.others .diff::before{content:"≠ ";color:var(--red)}
+.h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 4px}
+.matrix,.sec{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.matrix h2,.sec h2{font:600 22px Georgia,serif;margin:0 0 4px}
+.matrix p.sub,.sec p.sub{color:var(--muted);margin:0 0 12px;font-size:13px}
+.mxwrap{overflow:auto}
+table.mx{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
+table.mx th,table.mx td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.mx th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-top:none}
+table.mx td.same{color:var(--green)}
+table.mx td.diff::before{content:"≠ ";color:var(--red)}
+table.mx td.miss{color:var(--faint)}
+.sec ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.sec li{margin:6px 0}
+.sec b{color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two .sec{margin-top:0}
+.fine{color:var(--faint);font-size:12px}
+@media (max-width:920px){header{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.panel{position:static}.two{grid-template-columns:1fr}}
+@media (max-width:560px){.window{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <p class="kicker">WoW Forever · Feral druid · DPS (cat)</p>
+    <h1>Feral BiS, every source side by side</h1>
+    <p class="lede">Phase 1 raid and pre-raid lists from every feral DPS source I could read, with each source's gap to its own #1 where it gives one. Same layout idea as the xnwlk warlock sheet, built from scratch with its own data.</p>
+  </div>
+  <aside class="note"><b>Compare sim gaps only inside one source.</b> Each sim uses its own fight, doll, talents and build, so a -10 DPS gap in one tells you nothing about another. Bisbeard gives % loss; here it is converted to DPS on its own total. Data as read on 27 Dec 2026.</aside>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<div class="srcbar" id="srcbar" role="group" aria-label="Source"></div>
+<div class="srcmeta" id="srcmeta"></div>
+
+<div class="grid">
+  <section class="window" id="window" aria-label="Slots"></section>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<section class="matrix">
+  <h2>Where the sources agree</h2>
+  <p class="sub">Green = same pick as the most common one for that slot. ≠ = a different pick. The count on each slot card uses the same test.</p>
+  <div class="mxwrap" id="matrix"></div>
+</section>
+
+<section class="two" style="margin-top:26px">
+  <div class="sec">
+    <h2>Sources</h2>
+    <p class="sub">Each name opens the page the numbers came from. Shown for the tab you are on.</p>
+    <ul id="srcList"></ul>
+  </div>
+  <div class="sec">
+    <h2>Not used, and why</h2>
+    <ul>
+      <li><b>Wowhead, Forever feral BiS:</b> its pages are JavaScript-driven, and I could not read the item tables from them.</li>
+      <li><b>Mobalytics:</b> not checked for feral here.</li>
+      <li><b>Method (Aprikat):</b> the BiS section says the gear is still unknown, so nothing to use.</li>
+      <li><b>Timesaver:</b> only a search snippet was readable (a Blackfury pre-raid build). Not a full list, so not in the tables.</li>
+      <li><b>ConquestCapped:</b> only the summary was readable (a slow two-hand mace build, 151 Str / 202 Agi / 76 AP / 6% crit / 1% hit). Not a full list, so not in the tables.</li>
+      <li><b>Archon, u.gg and the older Wowhead guides:</b> cover other expansions, so excluded.</li>
+    </ul>
+    <p class="fine" style="margin-top:12px">Sim numbers are not averaged across sources. Mixed-unit deltas are converted only inside the source that gave them.</p>
+  </div>
+</section>
+</div>
+
+<script>
+const TABLABEL = {p1:"Phase 1 raid", pre:"Pre-raid"};
+const SLOTS = {
+  p1:  ["Head","Neck","Shoulders","Back","Chest","Wrists","Hands","Waist","Legs","Feet","Ring 1","Ring 2","Trinket 1","Trinket 2","Main hand","Ranged"],
+  pre: ["Head","Neck","Shoulders","Back","Chest","Wrists","Hands","Waist","Legs","Feet","Ring 1","Ring 2","Trinket 1","Trinket 2","Main hand","Ranged"]
+};
+
+// Alternatives: [name, value, source?]. value = DPS delta vs #1 (dps sources), % loss (pct sources), or null (no figure).
+const SOURCES = {
+p1: [
+{id:"cwf", short:"CWF", name:"Classic WoW Forever", kind:"sim", unit:"dps", total:1102.4, date:"24 Dec 2026",
+ meta:"Tauren doll · 1,000 fights × 3 min · Beta",
+ url:"https://classicwowforever.com/bis-list/feral-druid/p1/",
+ note:"Alternatives are sim deltas vs #1 (up to 6 per slot). The page gives no sources for alternatives. PvP-rank gear excluded. Terrain bonuses not counted yet.",
+ slots:{
+  "Head":{top:"Thaloruun", alts:[["Feralheart Cap",-21.6],["Hood of Fractured Halls",-21.8],["Outlaw's Collar",-25.8],["Mask of Festering Madness",-26.6],["Grovekeeper Antlers",-27.1]]},
+  "Neck":{top:"Locket of Forbidden Love", alts:[["Amulet of the Darkmoon",-5.2],["Riptide Pendant",-6.5],["Gorget of Remorse",-7.6],["Seed of Unreason",-7.8],["Mark of Fordring",-10.9]]},
+  "Shoulders":{top:"Twin Fang Mantle", alts:[["Dark Warder's Pauldrons",-7.0],["Feralheart Epaulets",-9.1],["Grovekeeper Spaulders",-9.8],["Shadowcraft Spaulders",-9.9],["Death's Clutch",-10.4]]},
+  "Back":{top:"Cloak of the Unerring", alts:[["Phantom Commander Cloak",-3.1],["Omenfur Pelt",-4.0],["Cape of the Black Baron",-6.3],["Shroud of Bygone Thrones",-7.4],["Drape of the Black Thorn",-7.4]]},
+  "Chest":{top:"Timbermaw Tunic", alts:[["Vest of the Lightless Sky",-3.7],["Dawn Armor",-8.2],["Scarletfang Vest",-8.3],["Dreambound Husk",-12.9],["Feralheart Tunic",-13.9]]},
+  "Wrists":{top:"Bands of the Abyss", alts:[["Destructive Bindings",5.1],["Darkmantle Bracers",-0.9],["Bracers of the Eclipse",-3.4],["Warpwood Bracers",-3.4],["Nightwarden Bindings",-3.9]]},
+  "Hands":{top:"Gloves of Stolen Divinity", alts:[["Talons of the Iron Raven",-1.3],["Godhunter Grips",-8.1],["Timbermaw Brawlers",-9.4],["Grovekeeper Mitts",-12.9],["Vaelorian's Clutches",-14.7]]},
+  "Waist":{top:"Moonsplitter Cord", alts:[["Lover's Guile",-3.8],["Shifter's Belt",-5.9],["Might of the Timbermaw",-9.0],["Cord of Ancient Burden",-9.1],["Winterhide Cinch",-10.2]]},
+  "Legs":{top:"Warbear Woolies", alts:[["Dusksong Dungarees",3.6],["Greatbear Legguards",-3.5],["Grovekeeper Leggings",-4.0],["Grovekeeper Kilt",-5.6],["Devilsaur Leggings",-11.9]]},
+  "Feet":{top:"Stillwater Striders", alts:[["Grovekeeper Sandals",-3.5],["Grovewalker Treads",-7.1],["Supreme Shoes",-8.1],["Swiftwalker Boots",-9.5],["Dawn Treaders",-11.4]]},
+  "Ring 1":{top:"Band of Fallen Ambition", alts:[["The Uncertain Circle",-11.6],["Cutthroat's Signet",-14.5],["Magni's Will",-18.3],["Tarnished Elven Ring",-18.3],["Ring of Violet Diamonds",-18.7]]},
+  "Ring 2":{top:"Gloomrunner's Ring", alts:[["Ring of Last Light",1.5],["Loop of Lingering Echoes",0.3],["Magma Forged Band",-4.8],["Engraved Band",-5.5],["Nighthunt Signet",-5.9]]},
+  "Trinket 1":{top:"Blackhand's Breadth", alts:[["Heart of Wyrmthalak",-7.0],["Counterattack Lodestone",-7.1],["Lucky Shovelnose Tuft",-7.6],["Vigilance Charm",-8.8],["Flamebreak Talisman",-10.2]]},
+  "Trinket 2":{top:"Behemoth Bones", alts:[["Chained Essence of Eranikus",-0.2],["Hand of Justice",-0.3],["Adaptive Combat Assistant",-2.9],["Inverted Stopwatch",-3.1],["Highborne Research Tablet",-3.9]]},
+  "Main hand":{top:"Sorlandris", alts:[["Worldspine Maul",-13.6],["Abysswalker Greathammer",-13.8],["Halberd of Regret",-18.1],["Bonecrusher",-42.5],["Ancient Verdict",-46.5]]},
+  "Ranged":{top:"Idol of the Dream", alts:[["Howling Idol",-11.9],["Idol of Ferocity",-12.8],["Idol of Brutality",-19.4],["Idol of the Wild Court",-19.4]]}
+ }},
+
+{id:"sixty", short:"SixtySim", name:"SixtySim", kind:"sim", unit:"dps", total:1155.2, date:"25 Dec 2026",
+ meta:"WoWSims Forever · 1 boss × 3 min · 5,000 iterations",
+ url:"https://sixtysim.com/guides/druid/feral/gear/",
+ note:"Shows about five runners-up per slot, with \"3 more\" hidden. Some fights are being re-run. Blizzard's 22 Dec mage buffs are in the sims.",
+ slots:{
+  "Head":{top:"Thaloruun", src:"Drop: The Wild King (Hyjal Summit)", alts:[["Hood of Fractured Halls",-21.4,"Drop: Barrow Deeps"],["Feralheart Cap",-21.7,"Quest chain (reissued Dungeon Set 2)"],["Mask of Festering Madness",-25.3,"Drop: Ancient of Decay (Hyjal)"],["Outlaw's Collar",-26.0,"Crafted"],["Grovekeeper Antlers",-27.3,"Tier 1 token (Onyxia's Lair)"]]},
+  "Neck":{top:"Locket of Forbidden Love", src:"Drop: Ravus and Darlissa (Barrow Deeps)", alts:[["Riptide Pendant",-5.50,"Drop: Well of Sorrow (Barrow Deeps)"],["Gorget of Remorse",-6.25,"Drop: Nythus (Hyjal)"],["Seed of Unreason",-7.31,"Drop: Ancient of Decay (Hyjal)"],["Mark of Fordring",-10.4,"Quest reward"],["Skywarden Pendant",-10.7,"Drop: Sylvestris Dusksong (Hyjal)"]]},
+  "Shoulders":{top:"Theramore Pauldrons", src:"Rep: Theramore Expeditionary Force (Exalted)", alts:[["Twin Fang Mantle",-3.65,"Drop: Khalith (Barrow Deeps)"],["Highlander's Leather Shoulders",-6.83,"Rep: League of Arathor (Exalted)"],["Dark Warder's Pauldrons",-8.82,"Drop: Warder Stilgiss (Blackrock Depths)"],["Grovekeeper Mantle",-9.83,"Tier 1 token (Kathris, Hyjal)"],["Grovekeeper Spaulders",-10.9,"Tier 1 token (Kathris, Hyjal)"]]},
+  "Back":{top:"Cloak of the Unerring", src:"Drop: Tracker Stillwind (Hyjal)", alts:[["Omenfur Pelt",null,"Drop: Elder Tangleclaw (Barrow Deeps)"],["Phantom Commander Cloak",null,"Drop: Vaelorian (Hyjal)"],["Eskhandar's Pelt",-4.17,"Drop: Chillhowl (Barrow Deeps)"],["Cape of the Black Baron",-4.97,"Drop: Baron Rivendare (Stratholme)"],["Drape of the Black Thorn",-6.42,"Drop: Bandalar (Hyjal)"]]},
+  "Chest":{top:"Vest of the Lightless Sky", src:"Drop: Bandalar (Hyjal)", alts:[["Timbermaw Tunic",-2.91,"Crafted"],["Scarletfang Vest",-6.16,"Drop: Khalith (Barrow Deeps)"],["Dawn Armor",-6.20,"Crafted"],["Dreambound Husk",-16.0,"Drop: Nythus (Hyjal)"],["Feralheart Tunic",-17.3,"Quest chain"]]},
+  "Wrists":{top:"Forest Stalker's Bracers", src:"Vendor", alts:[["Bands of the Abyss",-4.50,"Drop: Gharalis (Hyjal)"],["Nightwarden Bindings",-6.78,"Drop: Sonya Darkhallow (Barrow Deeps)"],["Bracers of the Eclipse",-7.92,"Drop: Prince Tortheldrin (Dire Maul)"],["Warpwood Bracers",-7.92,"Quest reward"],["Deepfury Bracers",-8.51,"World drop"]]},
+  "Hands":{top:"Gloves of Stolen Divinity", src:"Drop: The Wild King (Hyjal)", alts:[["Talons of the Iron Raven",null,"Drop: Barrow Deeps"],["Godhunter Grips",-6.03,"Drop: Tracker Stillwind (Hyjal)"],["Theramore Gloves",-6.22,"Rep: Theramore Expeditionary Force (Exalted)"],["Timbermaw Brawlers",-9.19,"Crafted"],["Grovekeeper Mitts",-13.2,"Tier 1 token (Ravus and Darlissa)"]]},
+  "Waist":{top:"Shifter's Belt", src:"Vendor (Pix Xizzix)", alts:[["Moonsplitter Cord",null,"Drop: Anara Chillwind (Hyjal)"],["Lover's Guile",null,"Drop: Ravus and Darlissa (Barrow Deeps)"],["Might of the Timbermaw",-2.58,"Crafted"],["Cord of Ancient Burden",-3.48,"Drop: Ancient of Decay (Hyjal)"],["Winterhide Cinch",-6.39,"Drop: Chillhowl (Barrow Deeps)"]]},
+  "Legs":{top:"Dusksong Dungarees", src:"Drop: Sylvestris Dusksong (Hyjal)", alts:[["Warbear Woolies",null,"Crafted"],["Greatbear Legguards",-5.73,"Drop: Elder Tangleclaw (Barrow Deeps)"],["Grovekeeper Leggings",-5.76,"Tier 1 token (Sonya Darkhallow)"],["Sentinel's Leather Pants",-5.78,"Vendor (Illiyana Moonblaze)"],["Grovekeeper Kilt",-7.85,"Tier 1 token (Sonya Darkhallow)"]]},
+  "Feet":{top:"Stillwater Striders", src:"Drop: Well of Sorrow (Barrow Deeps)", alts:[["Grovekeeper Sandals",-3.36,"Tier 1 token (Tracker Stillwind)"],["Foreststalker Treads",-4.25,"Drop: Elder Minderel (Hyjal)"],["Grovewalker Treads",-5.25,"Drop: Bandalar (Hyjal)"],["Boots of Hidden Tracks",-5.74,"Drop: Old Gloomlurker (Hyjal)"],["Swiftwalker Boots",-9.46,"Drop: Blackrock Depths"]]},
+  "Ring 1":{top:"Band of Fallen Ambition", src:"Drop: Barrow Deeps", alts:[["Ring of Last Light",-10.9,"Drop: Anara Chillwind (Hyjal)"],["Gloomrunner's Ring",-13.2,"Drop: Old Gloomlurker (Hyjal)"],["Loop of Lingering Echoes",-13.6,"Drop: Gharalis (Hyjal)"],["Don Julio's Band",-14.2,"Vendor"],["Cutthroat's Signet",-15.3,"Vendor (Pix Xizzix)"]]},
+  "Ring 2":{top:"The Uncertain Circle", src:"Drop: Barrow Deeps", alts:[["Loop of Lingering Echoes",null,"Drop: Gharalis (Hyjal)"],["Ring of Last Light",null,"Drop: Anara Chillwind (Hyjal)"],["Protector's Band",-3.30,"Vendor (Illiyana Moonblaze)"],["Magma Forged Band",-6.24,"World drop"],["Engraved Band",-6.58,"Quest reward"]]},
+  "Trinket 1":{top:"Gnomish Battle Chicken", src:"Crafted", alts:[["Blackhand's Breadth",-17.3,"Quest reward"],["Bolt's Charged Eyeball",-18.7,"World drop"],["Behemoth Bones",-19.1,"Drop: Blackmaw Behemoth"],["Heart of Wyrmthalak",-20.0,"Drop: Overlord Wyrmthalak (Blackrock Spire)"],["Counterattack Lodestone",-20.3,"Drop: Dire Maul"]]},
+  "Trinket 2":{top:"Arcanite Dragonling", src:"Crafted", alts:[["Blackhand's Breadth",null,"Quest reward"],["Behemoth Bones",-2.45,"Drop: Blackmaw Behemoth"],["Bolt's Charged Eyeball",-2.63,"World drop"],["Heart of Wyrmthalak",-3.28,"Drop: Overlord Wyrmthalak (Blackrock Spire)"],["Counterattack Lodestone",-3.68,"Drop: Dire Maul"]]},
+  "Main hand":{top:"Sorlandris", src:"Drop: The Wild King (Hyjal)", alts:[["Abysswalker Greathammer",-13.2,"Drop: Gharalis (Hyjal)"],["Worldspine Maul",-13.7,"Drop: Valdrus Blackthorne (Hyjal)"],["Premier Grand Marshal's Battle Hammer",-22.2,"Honor vendor (PvP rank 14)"],["Premier Grand Marshal's Demolisher",-34.5,"Honor vendor (PvP rank 14)"],["The Unstoppable Force",-36.8,"Vendor"]]},
+  "Ranged":{top:"Idol of Primal Attraction", src:"Drop: Ravus and Darlissa (Barrow Deeps)", alts:[["Howling Idol",-22.8,"Vendor (Pix Xizzix)"],["Idol of Ferocity",-22.9,"Drop: Lord Roccor (Blackrock Depths)"],["Idol of Rejuvenation",-28.9,"Drop: Mor Grayhoof (Blackrock Spire)"],["Idol of the Moon",-28.9,"World drop"],["Idol of Brutality",-28.9,"Drop: Magistrate Barthilas (Stratholme)"]]}
+ }},
+
+{id:"bis", short:"Bisbeard", name:"Bisbeard", kind:"sim", unit:"pct", total:1138, date:"26 Dec 2026",
+ meta:"WoWSims v1.0.146 · Tauren 8/33/10 · 3-min fight",
+ url:"https://forever.bisbeard.com/guides/druid-phase-1-bis",
+ note:"Each alternative is the % of DPS lost by wearing it in place of the BiS item, rest of the set unchanged. Only two alternatives per slot. Differences under 0.5% are dismissed by the page.",
+ slots:{
+  "Head":{top:"Thaloruun", src:"The Wild King, Hyjal Summit", alts:[["Hood of Fractured Halls",-1.8],["Feralheart Cap",-2.0]]},
+  "Neck":{top:"Locket of Forbidden Love", src:"Ravus & Darlissa, Barrow Deeps", alts:[["Amulet of the Darkmoon",-0.4],["Gorget of Remorse",-0.5]]},
+  "Shoulders":{top:"Darkspear Pauldrons", src:"Creeg Bothunk, The Barrens (Revered); Alliance: Theramore Pauldrons", alts:[["Twin Fang Mantle",-0.3],["Defiler's Leather Shoulders",-0.6]]},
+  "Back":{top:"Phantom Commander Cloak", src:"Vaelorian, Hyjal Summit", alts:[["Cloak of the Unerring",-0.2],["Cape of the Black Baron",-0.3]]},
+  "Chest":{top:"Vest of the Lightless Sky", src:"Bandalar, Summit Guardian, Hyjal", alts:[["Timbermaw Tunic",-0.4],["Scarletfang Vest",-0.5]]},
+  "Wrists":{top:"Destructive Bindings", src:"Any enemy, Barrow Deeps", alts:[["Nightwarden Bindings",-0.5],["Forest Stalker's Bracers",-0.6]]},
+  "Hands":{top:"Gloves of Stolen Divinity", src:"Valdrus Blackthorne, Hyjal", alts:[["Talons of the Iron Raven",-0.2],["Godhunter Grips",-0.5]]},
+  "Waist":{top:"Moonsplitter Cord", src:"Anara Chillwind, Hyjal", alts:[["Lover's Guile",-0.1],["Shifter's Belt",-0.5]]},
+  "Legs":{top:"Dusksong Dungarees", src:"Sylvestris Dusksong, Hyjal", alts:[["Warbear Woolies",-0.2],["Greatbear Legguards",-0.5]]},
+  "Feet":{top:"Stillwater Striders", src:"Well of Sorrow, Barrow Deeps", alts:[["Grovekeeper Sandals",-0.3],["Grovewalker Treads",-0.4]]},
+  "Ring 1":{top:"The Uncertain Circle", src:"Del'lynar's Effects, Barrow Deeps", alts:[["Band of the Better Half",-0.1],["Loop of Lingering Echoes",-0.2]]},
+  "Ring 2":{top:"Band of Fallen Ambition", src:"Valdrus Blackthorne, Hyjal", alts:[["Ring of Last Light",-1.1],["Band of the Better Half",-1.1]]},
+  "Trinket 1":{top:"Cleansed Vilebranch Medallion", src:"World drop", alts:[["Behemoth Bones",-0.6],["Counterattack Lodestone",-0.7]]},
+  "Trinket 2":{top:"Blackhand's Breadth", src:"Quest: For The Horde!, Upper Blackrock Spire", alts:[["Behemoth Bones",-0.2],["Counterattack Lodestone",-0.3]]},
+  "Main hand":{top:"Sorlandris", src:"The Wild King, Hyjal", alts:[["Worldspine Maul",-1.3],["Abysswalker Greathammer",-1.3]]},
+  "Ranged":{top:"Idol of Primal Attraction", src:"Ravus & Darlissa, Barrow Deeps", alts:[["Idol of the Dream",-0.7],["Howling Idol",-1.8]]}
+ }},
+
+{id:"icy", short:"Icy Veins", name:"Icy Veins", kind:"list", unit:"dps", total:null, date:"18 Dec 2026",
+ meta:"Full Raid list · no DPS figures",
+ url:"https://www.icy-veins.com/wow-forever/feral-druid-melee-dps-and-tank-pve-gear-best-in-slot",
+ note:"Overall Full Raid BiS. Alternatives are the page's own named picks, not ranked. No DPS figures. Playstyle mapping inferred from the page capture.",
+ slots:{
+  "Head":{top:"Thaloruun", src:"The Wild King, Hyjal Summit", alts:[["Mask of Festering Madness",null,"Ancient of Decay"],["Grovekeeper Headdress",null,"Onyxia tier token"]]},
+  "Neck":{top:"Locket of Forbidden Love", src:"Ravus and Darlissa, Barrow Deeps", alts:[["Mark of Fordring",null,"In Dreams quest"],["Amulet of the Darkmoon",null,"1,200 Darkmoon Tickets"]]},
+  "Shoulders":{top:"Darkspear Pauldrons", src:"Creeg Bothunk or Bryanna Embreeze (exalted PvP rep)", alts:[["Twin Fang Mantle",null,"Khalith, Barrow Deeps"],["Grovekeeper Spaulders",null,"Kathris tokens"]]},
+  "Back":{top:"Cloak of the Unerring", src:"Tracker Stillwind, Hyjal Summit", alts:[["Cloak of the Verdant Conclave",null,"Council of Thorns"],["Eskhandar's Pelt",null,"Chillhowl, Barrow Deeps"]]},
+  "Chest":{top:"Vest of the Lightless Sky", src:"Khalith the Dreadspinner, Barrow Deeps", alts:[["Scarletfang Vest",null,"Khalith"],["Feralheart Armor",null,"T0.5 questline"]]},
+  "Wrists":{top:"Nightwarden Bindings", src:"Sonya Darkhallow, Barrow Deeps", alts:[["Astral Bindings",null,"Anara Chillwind"],["Blackmist Armguards",null,"The Beast, Upper Blackrock Spire"]]},
+  "Hands":{top:"Talons of the Iron Raven", src:"Sonya Darkhallow, Barrow Deeps", alts:[["Feralheart Grips",null,"T0.5 questline"],["Timbermaw Brawlers",null,"Warchief Rend Blackhand"]]},
+  "Waist":{top:"Moonsplitter Cord", src:"Anara Chillwind, Hyjal Summit", alts:[["Shifter's Belt",null,"Pix Xizzix"],["Cloudrunner Girdle",null,"Quartermaster Zigris, Lower Blackrock Spire"]]},
+  "Legs":{top:"Dusksong Dungarees", src:"Sylvestris Dusksong, Hyjal Summit", alts:[["Warbear Woolies",null,"Leatherworking"],["Feralheart Legguards",null,"T0.5 questline"]]},
+  "Feet":{top:"Stillwater Striders", src:"Well of Sorrow, Barrow Deeps", alts:[["Grovewalker Treads",null,"Bandalar, Hyjal"],["Feralheart Treads",null,"T0.5 questline"]]},
+  "Ring 1":{top:"Band of Fallen Ambition", src:"The Wild King, Hyjal Summit", alts:[["Ring of Root and Star",null,"Council of Thorns"],["Nordrassil's Ward",null,"Hyjal trash"]]},
+  "Ring 2":{top:"The Uncertain Circle", src:"Del'lynar Songwood, Barrow Deeps", alts:[["Ouroboros Ring",null,"Blackmaw Reclamation quest"],["Ring of Protection",null,"Hidden Treasures quest"]]},
+  "Trinket 1":{top:"Blackhand's Breadth", src:"Quests For The Horde! / General Drakkisath's Demise", alts:[["Seed of Eternity",null,"Bandalar, Hyjal"],["The Lion Horn of Stormwind",null,"World BoE"]]},
+  "Trinket 2":{top:"Behemoth Bones", src:"Blackmaw Behemoth, Blackmaw Hold", alts:[["Adaptive Combat Assistant",null,"Pix Xizzix"]]},
+  "Main hand":{top:"Sorlandris", src:"The Wild King, Hyjal Summit", alts:[["Halberd of Regret",null,"Gharalis, Hyjal"],["Tuskblade Halberd",null,"Bonesnout, Blackmaw Hold"]]},
+  "Ranged":{top:"Idol of the Dream", src:"Crafted (Enchanting)", alts:[["Howling Idol",null,"Pix Xizzix"],["Idol of Brutality",null,"Magistrate Barthilas"]]}
+ }},
+
+{id:"wfbl", short:"WFBL", name:"WoW Forever BiS List", kind:"list", unit:"dps", total:null, date:"26 Dec 2026",
+ meta:"Alliance only · EP for five picks",
+ url:"https://wowforeverbislist.com/raidp1/druid/feral-dps/",
+ note:"EP (effective points) values only for Head, Chest, Hands, Legs and Main hand picks. Alternatives have sources but no DPS or EP difference. Horde differences are not included.",
+ slots:{
+  "Head":{top:"Thaloruun", src:"The Wild King (Hyjal Summit)", alts:[["Hood of Fractured Halls",null,"Raid P1, boss unknown"],["Feralheart Cap",null,"Feline Helm and Chestpiece Set"]]},
+  "Neck":{top:"Locket of Forbidden Love", src:"Ravus and Darlissa (Barrow Deeps)", alts:[["Amulet of the Darkmoon",null,"Quest: 1,200 Tickets"],["Riptide Pendant",null,"Well of Sorrow"]]},
+  "Shoulders":{top:"Twin Fang Mantle", src:"Khalith the Dreadspinner (Barrow Deeps)", alts:[["Dark Warder's Pauldrons",null,"Warder Stilgiss (Blackrock Depths)"],["Grovekeeper Mantle",null,"Kathris the Haunted (Hyjal)"]]},
+  "Back":{top:"Cloak of the Unerring", src:"Tracker Stillwind (Hyjal Summit)", alts:[["Phantom Commander Cloak",null,"Time-Lost Battalion (Hyjal)"],["Omenfur Pelt",null,"Elder Tangleclaw (Barrow Deeps)"]]},
+  "Chest":{top:"Vest of the Lightless Sky", src:"Bandalar (Hyjal Summit)", alts:[["Timbermaw Tunic",null,"Crafted (Leatherworking)"],["Dawn Armor",null,"Crafted (Leatherworking)"]]},
+  "Wrists":{top:"Destructive Bindings", src:"Umbrinoth (Barrow Deeps)", alts:[["Nightwarden Bindings",null,"Sonya Darkhallow (Barrow Deeps)"],["Bands of the Abyss",null,"Gharalis the Abyssal (Hyjal)"]]},
+  "Hands":{top:"Gloves of Stolen Divinity", src:"The Wild King (Hyjal Summit)", alts:[["Talons of the Iron Raven",null,"Sonya Darkhallow (Barrow Deeps)"],["Godhunter Grips",null,"Tracker Stillwind (Hyjal)"]]},
+  "Waist":{top:"Moonsplitter Cord", src:"Anara Chillwind (Hyjal Summit)", alts:[["Lover's Guile",null,"Ravus and Darlissa (Barrow Deeps)"],["Shifter's Belt",null,"Pix Xizzix vendor"]]},
+  "Legs":{top:"Dusksong Dungarees", src:"Sylvestris Dusksong (Hyjal Summit)", alts:[["Warbear Woolies",null,"Crafted (Leatherworking)"],["Greatbear Legguards",null,"Elder Tangleclaw (Barrow Deeps)"]]},
+  "Feet":{top:"Stillwater Striders", src:"Well of Sorrow (Barrow Deeps)", alts:[["Grovekeeper Sandals",null,"Tracker Stillwind (Hyjal)"],["Foreststalker Treads",null,"Elder Minderel (Hyjal)"]]},
+  "Ring 1":{top:"The Uncertain Circle", src:"Del'lynar Songwood (Barrow Deeps)", alts:[["Loop of Lingering Echoes",null,"Gharalis (Hyjal)"],["Ring of Last Light",null,"Anara Chillwind (Hyjal)"]]},
+  "Ring 2":{top:"Band of Fallen Ambition", src:"The Wild King (Hyjal Summit)", alts:[["Ring of Last Light",null,"Anara Chillwind (Hyjal)"],["Loop of Lingering Echoes",null,"Gharalis (Hyjal)"]]},
+  "Trinket 1":{top:"Blackhand's Breadth", src:"Quest: General Drakkisath's Demise (Blackrock Spire)", alts:[["The Hanging Thread",null,"Khalith (Barrow Deeps)"],["Counterattack Lodestone",null,"Dire Maul"]]},
+  "Trinket 2":{top:"Behemoth Bones", src:"Blackmaw Behemoth (Blackmaw Hold)", alts:[["The Hanging Thread",null,"Khalith (Barrow Deeps)"],["Counterattack Lodestone",null,"Dire Maul"]]},
+  "Main hand":{top:"Sorlandris", src:"The Wild King (Hyjal Summit)", alts:[["Strataspike",null,"Amethrax (Barrow Deeps)"],["Worldspine Maul",null,"The Wild King (Hyjal Summit)"]]},
+  "Ranged":{top:"Idol of Primal Attraction", src:"Ravus and Darlissa (Barrow Deeps)", alts:[["Idol of the Dream",null,"Crafted (Enchanting)"],["Howling Idol",null,"Pix Xizzix vendor"]]}
+ }},
+
+{id:"kov", short:"Kovarel", name:"Kovarel", kind:"list", unit:"dps", total:null, date:"23 Dec 2026",
+ meta:"Alliance tab · #1 picks only",
+ url:"https://kovarel.com/wow-forever/bis/druid/feral-cat",
+ note:"Lists the #1 per slot and says there are 8 to 10 candidates per slot, but does not name them. No DPS shown. The page says alternatives are ranked by simulated replacement value; no numbers are given.",
+ slots:{
+  "Head":{top:"Thaloruun", alts:[]},
+  "Neck":{top:"Locket of Forbidden Love", alts:[]},
+  "Shoulders":{top:"Theramore Pauldrons", src:"Bryanna Embreeze (Exalted vendor, Theramore)", alts:[]},
+  "Back":{top:"Phantom Commander Cloak", src:"Council of Thorns, Hyjal Summit", alts:[]},
+  "Chest":{top:"Vest of the Lightless Sky", src:"Bandalar, Summit Guardian; Hyjal Summit", alts:[]},
+  "Wrists":{top:"Destructive Bindings", alts:[]},
+  "Hands":{top:"Gloves of Stolen Divinity", alts:[]},
+  "Waist":{top:"Moonsplitter Cord", alts:[]},
+  "Legs":{top:"Dusksong Dungarees", src:"Sylvestris Dusksong; Hyjal Summit", alts:[]},
+  "Feet":{top:"Stillwater Striders", src:"Well of Sorrow; The Barrow Deeps", alts:[]},
+  "Ring 1":{top:"Band of Fallen Ambition", src:"Valdrus Blackthorne; Hyjal Summit", alts:[]},
+  "Ring 2":{top:"The Uncertain Circle", alts:[]},
+  "Trinket 1":{top:"Cleansed Vilebranch Medallion", src:"Saving Sharpbeak quest reward (Alliance)", alts:[]},
+  "Trinket 2":{top:"Blackhand's Breadth", src:"For The Horde! quest reward (Horde)", alts:[]},
+  "Main hand":{top:"Sorlandris", alts:[]},
+  "Ranged":{top:"Idol of Primal Attraction", alts:[]}
+ }}
+],
+
+pre: [
+{id:"cwf", short:"CWF", name:"Classic WoW Forever", kind:"sim", unit:"dps", total:985.0, date:"24 Dec 2026",
+ meta:"Tauren doll · 1,000 fights × 3 min · Beta",
+ url:"https://classicwowforever.com/bis-list/feral-druid/",
+ note:"Pre-raid list. Alternatives are sim deltas vs #1, positive numbers mean the runner-up sims above the pick. The page does not list sources for alternatives.",
+ slots:{
+  "Head":{top:"Feralheart Cap", src:"Ironforge or Orgrimmar (per page)", alts:[["Eye of Rend",-6.1],["Scarlet Executioner's Guise",-7.5],["Blue Suede Hat",-8.6],["Warbear Helm",-9.2],["Ghostshroud",-11.1]]},
+  "Neck":{top:"Amulet of the Darkmoon", src:"Darkmoon Faire (1,200 tickets)", alts:[["Mark of Fordring",-5.3],["Beads of Ogre Might",-7.3],["Artifact Seeker's Pendant",-9.1],["Evil Eye Pendant",-10.1],["Woven Ivy Necklace",-10.7]]},
+  "Shoulders":{top:"Truestrike Shoulders", src:"Blackrock Spire", alts:[["Dark Warder's Pauldrons",7.2],["Feralheart Epaulets",5.7],["Shadowcraft Spaulders",5.6],["Death's Clutch",4.7],["Golden Mantle of the Dawn",3.5]]},
+  "Back":{top:"Cape of the Black Baron", src:"Baron Rivendare (Stratholme)", alts:[["Blackveil Cape",-1.5],["Howler's Furs",-2.3],["Shifting Cloak",-3.9],["Shadow Prowler's Cloak",-4.7],["Windserpent Scaled Cloak",-5.0]]},
+  "Chest":{top:"Timbermaw Tunic", src:"Leatherworking", alts:[["Feralheart Tunic",-10.7],["Shadowcraft Tunic",-17.0],["Defias Enforcer's Chest",-17.9],["Tombstone Breastplate",-18.6],["Grizzled Pelt",-19.9]]},
+  "Wrists":{top:"Warpwood Bracers", src:"Dire Maul", alts:[["Darkmantle Bracers",2.0],["Bracers of the Eclipse",0.0],["Wristguards of Renown",-0.5],["Feralheart Bands",-0.8],["Skulker's Leather Bracers",-1.9]]},
+  "Hands":{top:"Timbermaw Brawlers", src:"Leatherworking", alts:[["Feralheart Fists",-5.5],["Gloves of the Pathfinder",-6.3],["Shadowcraft Gloves",-7.0],["Devilsaur Gauntlets",-8.3],["Blight Leather Gloves",-8.6]]},
+  "Waist":{top:"Shifter's Belt", src:"Stranglethorn Vale", alts:[["Might of the Timbermaw",-3.4],["Feralheart Girdle",-7.3],["Cloudrunner Girdle",-8.6],["Prowler's Leather Waistguard",-9.0],["Belt of Shadows",-9.2]]},
+  "Legs":{top:"Warbear Woolies", src:"Leatherworking", alts:[["Defias Enforcer's Legguards",-10.0],["Gryphon Rider's Leggings",-10.4],["Blademaster Leggings",-10.5],["Devilsaur Leggings",-11.0],["Feralheart Kilt",-11.6]]},
+  "Feet":{top:"Swiftwalker Boots", src:"Blackrock Depths", alts:[["Supreme Shoes",0.1],["Feralheart Walkers",-1.2],["Apprentice's Protective Treads",-1.4],["Mongoose Boots",-1.8],["Shadowcraft Boots",-2.0]]},
+  "Ring 1":{top:"Cutthroat's Signet", src:"Stranglethorn Vale", alts:[["Magma Forged Band",-0.9],["Engraved Band",-1.5],["Innervating Band",-3.3],["Painweaver Band",-3.5],["Highfeather Bangle",-5.0]]},
+  "Ring 2":{top:"Don Julio's Band", src:"Alterac Mountains", alts:[["Magni's Will",-3.0],["Band of Vigor",-4.9],["Tarnished Elven Ring",-5.0],["Eagle's Head Signet",-6.2],["Blackstone Ring",-6.9]]},
+  "Trinket 1":{top:"Blackhand's Breadth", src:"Blackrock Spire", alts:[["Rune of the Guard Captain",-2.9],["Cleansed Vilebranch Medallion",-2.9],["Hand of Justice",-6.0],["Adaptive Combat Assistant",-6.1],["Highborne Research Tablet",-6.2]]},
+  "Trinket 2":{top:"Behemoth Bones", src:"Blackmaw Hold", alts:[["Heart of Wyrmthalak",0.2],["Counterattack Lodestone",-1.1],["Chained Essence of Eranikus",-1.1],["Lucky Shovelnose Tuft",-1.2],["Vigilance Charm",-2.6]]},
+  "Main hand":{top:"The Unstoppable Force", src:"Alterac Mountains", alts:[["Bonecrusher",null],["Tuskblade Halberd",null],["Malown's Slam",null],["Legionite Glaive",null],["Slavedriver's Cane",null]]},
+  "Ranged":{top:"Idol of the Dream", src:"Enchanting", alts:[["Howling Idol",-8.6],["Idol of Ferocity",-8.7]]}
+ }},
+
+{id:"sixty", short:"SixtySim", name:"SixtySim", kind:"sim", unit:"dps", total:null, date:"25 Dec 2026",
+ meta:"WoWSims Forever · Alliance label, Horde benchmark",
+ url:"https://sixtysim.com/guides/druid/feral/gear/",
+ note:"No set total. The page's only pre-raid figure is a Horde benchmark of 1,014.9 DPS, 12% below Phase 1. Top-player picks (no DPS figure) are not shown here. Updated 25 Dec.",
+ slots:{
+  "Head":{top:"Feralheart Cap", src:"Quest chain (reissued Dungeon Set 2)", alts:[["Eye of Rend",-6.38,"Drop: Warchief Rend Blackhand (Blackrock Spire)"],["Scarlet Executioner's Guise",-7.23,"Drop: Scarlet Executioner (Western Plaguelands)"],["Blue Suede Hat",-7.59,"Crafted"],["Warbear Helm",-8.45,"Crafted"],["Feralheart Faceguard",-11.1,"Quest chain"]]},
+  "Neck":{top:"Mark of Fordring", src:"Quest reward (In Dreams)", alts:[["Beads of Ogre Might",-2.97,"Quest reward (Falrin's Vendetta)"],["Imperial Jewel",-5.90,"Drop: Emperor Dagran Thaurissan (Blackrock Depths)"],["Will of the Martyr",-6.46,"Quest reward (Aurius' Reckoning)"],["Halycon's Spiked Collar",-9.26,"Drop: Halycon (Blackrock Spire)"],["Stormpike Soldier's Pendant",-9.82,"Vendor"]]},
+  "Shoulders":{top:"Theramore Pauldrons", src:"Rep: Theramore Expeditionary Force (Exalted)", alts:[["Feralheart Epaulets",-9.83,"Quest chain"],["Highlander's Leather Shoulders",-6.00,"Rep: League of Arathor (Exalted)"],["Dark Warder's Pauldrons",-7.79,"Drop: Warder Stilgiss (Blackrock Depths)"],["Shadowcraft Spaulders",-10.4,"Drop: Cannon Master Willey (Stratholme)"],["Death's Clutch",-10.5,"Drop: Ras Frostwhisper (Scholomance)"]]},
+  "Back":{top:"Cape of the Black Baron", src:"Drop: Baron Rivendare (Stratholme)", alts:[["Cloak of the Honor Guard",-3.18,"Rep: League of Arathor (Exalted)"],["Howler's Furs",-3.74,"Vendor (Pix Xizzix)"],["Premier Sergeant's Cloak",-5.04,"Honor vendor"],["Predator's Shroud",-6.99,"World drop"],["Howling Hide",-8.96,"Drop: Mezzir the Howler (Winterspring)"]]},
+  "Chest":{top:"Timbermaw Tunic", src:"Crafted", alts:[["Dawn Armor",-2.86,"Crafted"],["Feralheart Tunic",-13.7,"Quest chain"],["Defias Enforcer's Chest",-17.9,"Drop: Alcaz Prison"],["Grizzled Pelt",-19.7,"Druid quest reward"],["Tombstone Breastplate",-19.8,"Drop: Darkmaster Gandling (Scholomance)"]]},
+  "Wrists":{top:"Forest Stalker's Bracers", src:"Vendor", alts:[["Bracers of the Eclipse",-6.93,"Drop: Prince Tortheldrin (Dire Maul)"],["Warpwood Bracers",-6.93,"Quest reward"],["Wristguards of Renown",-7.49,"Drop: Emperor Dagran Thaurissan (Blackrock Depths)"],["Deepfury Bracers",-8.21,"World drop"],["Feralheart Bands",-8.39,"Quest chain"]]},
+  "Hands":{top:"Theramore Gloves", src:"Rep: Theramore Expeditionary Force (Exalted)", alts:[["Gloves of Holy Might",-8.48,"World drop"],["Panic Hands",-9.42,"Quest reward"],["Devilsaur Gauntlets",-11.4,"Crafted"],["Outrider's Gloves",-11.7,"Drop: Twilight Outrider"],["Cadaverous Gloves",-14.9,"Drop: Scholomance"]]},
+  "Waist":{top:"Shifter's Belt", src:"Vendor (Pix Xizzix)", alts:[["Might of the Timbermaw",-2.62,"Crafted"],["Feralheart Girdle",-9.75,"Quest chain"],["Highlander's Leather Girdle",-10.1,"Rep: League of Arathor (Honored)"],["Girdle of Beastial Fury",-13.4,"Drop: Eviscerator (Blackrock Depths)"],["Premier Dragonhide Waistband",-15.4,"Honor vendor"]]},
+  "Legs":{top:"Warbear Woolies", src:"Crafted", alts:[["Sentinel's Leather Pants",-4.37,"Vendor (Illiyana Moonblaze)"],["Plaguehound Leggings",-4.81,"Drop: Crypt Beast (Stratholme)"],["Traveler's Leggings",-7.99,"World drop"],["Sentinel's Lizardhide Pants",-9.67,"Vendor (Illiyana Moonblaze)"],["Gryphon Rider's Leggings",-10.9,"Quest reward"]]},
+  "Feet":{top:"Swiftwalker Boots", src:"Drop: Blackrock Depths", alts:[["Highlander's Leather Boots",-5.24,"Rep: League of Arathor (Revered)"],["Pads of the Dread Wolf",-7.40,"Drop: Halycon (Blackrock Spire)"],["Highlander's Lizardhide Boots",-8.14,"Rep: League of Arathor (Revered)"],["Skin-Flayed Footguards",-8.20,"Drop: The Drowned City"],["Nightscape Boots",-9.74,"Crafted"]]},
+  "Ring 1":{top:"Cutthroat's Signet", src:"Vendor (Pix Xizzix)", alts:[["Blackstone Ring",-4.93,"Drop: Princess Theradras (Maraudon)"],["Painweaver Band",-6.52,"Drop: General Drakkisath (Blackrock Spire)"],["Quick Strike Ring",-8.54,"World drop"],["Wyvern Heart Band",-9.37,"Drop: Heartrazor (Thousand Needles)"],["Swamp Ring",-11.7,"Quest reward"]]},
+  "Ring 2":{top:"Don Julio's Band", src:"Vendor", alts:[["Blackstone Ring",-5.90,"Drop: Princess Theradras (Maraudon)"],["Painweaver Band",-7.47,"Drop: General Drakkisath (Blackrock Spire)"],["Quick Strike Ring",-9.66,"World drop"],["Wyvern Heart Band",-11.1,"Drop: Heartrazor (Thousand Needles)"],["Mark of Kern",-13.0,"Drop: Scarlet Monastery"]]},
+  "Trinket 1":{top:"Gnomish Battle Chicken", src:"Crafted", alts:[["Arcanite Dragonling",-14.3,"Crafted"],["Behemoth Bones",-18.1,"Drop: Blackmaw Behemoth"],["Counterattack Lodestone",-19.2,"Drop: Dire Maul"],["Cleansed Vilebranch Medallion",-19.3,"Quest reward (Saving Sharpbeak)"],["Cannonball Runner",-19.4,"Drop: Cannon Master Willey (Stratholme)"]]},
+  "Trinket 2":{top:"Blackhand's Breadth", src:"Quest reward", alts:[["Arcanite Dragonling",2.12,"Crafted"],["Behemoth Bones",null,"Drop: Blackmaw Behemoth"],["Counterattack Lodestone",-2.65,"Drop: Dire Maul"],["Cleansed Vilebranch Medallion",-3.60,"Quest reward"],["Hand of Justice",-3.62,"Drop: Emperor Dagran Thaurissan (Blackrock Depths)"]]},
+  "Main hand":{top:"The Unstoppable Force", src:"Vendor", alts:[["Bonecrusher",-8.13,"Quest reward"],["Hammer of Thundering Hooves",-9.81,"Drop: Thunderhoof"],["Pylon Poker",-17.0,"Drop: Ravasaur Juvenile"],["Slavedriver's Cane",-20.5,"Drop: Ramstein the Gorger (Stratholme)"],["Fist of Omokk",-20.5,"Drop: Highlord Omokk (Blackrock Spire)"]]},
+  "Ranged":{top:"Howling Idol", src:"Vendor (Pix Xizzix)", alts:[["Idol of Ferocity",-4.47,"Drop: Lord Roccor (Blackrock Depths)"],["Idol of Shifting Tides",-11.7,"Quest reward"],["Idol of Rejuvenation",-11.7,"Drop: Mor Grayhoof (Blackrock Spire)"],["Idol of the Moon",-11.7,"World drop"],["Idol of Brutality",-11.7,"Drop: Magistrate Barthilas (Stratholme)"]]}
+ }},
+
+{id:"coach", short:"Coach Carry", name:"Coach Carry", kind:"list", unit:"dps", total:null, date:"1 Dec 2026 (cites checks 7–9 Dec)",
+ meta:"Tier list · no DPS figures",
+ url:"https://coachcarry.com/blog/wow-forever-feral-druid-pre-raid-bis-guide",
+ note:"Tiers: BiS, Great, Good, Alt BiS, Extra. Trinkets, rings and the weapon are listed as pools, shown under both slots they could fill. Rings are assigned in the order the page gives them. Commercial site: it sells boosting.",
+ slots:{
+  "Head":{top:"Feralheart Cap", src:"End of Tier 0.5 questchain", alts:[["Outlaw's Collar (Alt BiS)",null,"Leatherworking"],["Eye of Rend (Alt BiS)",null,"Upper Blackrock Spire, Warchief Rend Blackhand"],["Ghostshroud (Good)",null,"Blackrock Depths"],["Mask of the Unforgiven (Option)",null,"Stratholme, living side"]]},
+  "Neck":{top:"Amulet of the Darkmoon", src:"1,200 Darkmoon Faire tickets (Gelvas Grimegate)", alts:[["Mark of Fordring (Great)",null,"Quest: In Dreams"],["Pendant of Celerity (Good)",null,"Lord Valthalak, Blackrock Spire"],["Skibi's Pendant (Good)",null,"Random drop"]]},
+  "Shoulders":{top:"Theramore Pauldrons", src:"Exalted: Theramore Expeditionary Force or Darkspear Raiders", alts:[["Highlander's Leather Shoulders (Great)",null,"Exalted: League of Arathor or Defilers"],["Dark Warder's Pauldrons (Great)",null,"Blackrock Depths, Warder Stilgiss"],["Death's Clutch (Good)",null,"Scholomance, Ras Frostwhisper"],["Feralheart Epaulets (Good)",null,"Tier 0.5 questchain"],["Truestrike Shoulders (Extra)",null,"Upper Blackrock Spire, Pyroguard Emberseer"]]},
+  "Back":{top:"Cape of the Black Baron", src:"Baron Rivendare, Stratholme (undead side)", alts:[["Blackveil Cape (Great)",null,"Blackrock Depths, High Interrogator Gerstahn"],["Howler's Furs (Great)",null,"Pix Xizzix, Stranglethorn Vale"],["Cloak of the Honor Guard (Great)",null,"Exalted: League of Arathor or Defilers"],["Shadow Prowler's Cloak (Good)",null,"Upper Blackrock Spire, General Drakkisath"]]},
+  "Chest":{top:"Timbermaw Tunic", src:"Leatherworking pattern", alts:[["Dawn Armor (Alt BiS)",null,"Leatherworking pattern"],["Feralheart Tunic (Great)",null,"Tier 0.5 questchain"],["Defias Enforcer's Chest (Great)",null,"Alcaz Prison zone drop"],["Tombstone Breastplate (Great)",null,"Scholomance, Darkmaster Gandling"],["Grizzled Pelt (Good)",null,"A Better Ingredient"]]},
+  "Wrists":{top:"Forest Stalker's Bracers", src:"Exalted: Silverwing Sentinels or Warsong Outriders", alts:[["Warpwood Bracers (Great)",null,"Lethtendris's Web"],["Bracers of the Eclipse (Great)",null,"Dire Maul West, Prince Tortheldrin"],["Deepfury Bracers (Great)",null,"Random drop"],["Wristguards of Renown (Great)",null,"Blackrock Depths, Emperor Dagran Thaurissan"],["Feralheart Bands (Great)",null,"An Earnest Proposition quest"],["Blackmist Armguards (Extra)",null,"Upper Blackrock Spire, The Beast"]]},
+  "Hands":{top:"Theramore Gloves", src:"Bryanna Embreeze, The Barrens (Theramore exalted)", alts:[["Timbermaw Brawlers (Alt BiS)",null,"Leatherworking"],["Panic Hands (Great)",null,"Deadliest Catch, Azshara"]]},
+  "Waist":{top:"Shifter's Belt", src:"Pix Xizzix, Stranglethorn Vale", alts:[["Might of the Timbermaw (Great)",null,"Leatherworking"],["Cloudrunner Girdle (Good)",null,"Quartermaster Zigris, Blackrock Spire"],["Skulker's Leather Waistguard (Good)",null,"Leatherworking"]]},
+  "Legs":{top:"Warbear Woolies", src:"Leatherworking", alts:[["Outrider's Leather Pants (Great)",null,"Kelm Hargunth, The Barrens (Warsong Outriders exalted)"],["Plaguehound Leggings (Great)",null,"Stratholme, rare trash drop"]]},
+  "Feet":{top:"Swiftwalker Boots", src:"Princess Moira Bronzebeard, Blackrock Depths", alts:[["Mongoose Boots (Great)",null,"Leatherworking"],["Sandstalker Ankleguards (Great)",null,"Zerillis, Zul'Farrak"]]},
+  "Ring 1":{top:"Cutthroat's Signet", src:"Pix Xizzix vendor", alts:[["Protector's Band (Alt BiS)",null,"Illiyana Moonblaze or Kelm Hargunth (honored)"],["Magma Forged Band (Good)",null,"Secret Safe, Blackrock Depths"],["Myrmidon's Signet (Good)",null,"Random drop"],["Blackstone Ring (Extra)",null,"Princess Theradras, Maraudon"]]},
+  "Ring 2":{top:"Don Julio's Band", src:"Exalted: Stormpike Guard or Frostwolf Clan", alts:[["Protector's Band (Alt BiS)",null,"Illiyana Moonblaze or Kelm Hargunth (honored)"],["Magma Forged Band (Good)",null,"Secret Safe, Blackrock Depths"],["Myrmidon's Signet (Good)",null,"Random drop"],["Blackstone Ring (Extra)",null,"Princess Theradras, Maraudon"]]},
+  "Trinket 1":{top:"Blackhand's Breadth", src:"For The Horde! or General Drakkisath's Demise (Blackrock Spire)", alts:[["Flamebreak Talisman (Alt BiS)",null,"Unbound Spirit, Blackmaw Hold"],["Heart of Wyrmthalak (Alt BiS)",null,"Overlord Wyrmthalak, Blackrock Spire"],["Counterattack Lodestone (Alt BiS)",null,"Dire Maul tribute chest"],["Cleansed Vilebranch Medallion (Alt BiS)",null,"The Hinterlands, quest"],["Hand of Justice (Alt BiS)",null,"Emperor Dagran Thaurissan, Blackrock Depths"],["Adaptive Combat Assistant (Great)",null,"Pix Xizzix"],["Bolt's Charged Eyeball (Great)",null,"Bolt, The Shaper's Terrace"]]},
+  "Trinket 2":{top:"Behemoth Bones", src:"Blackmaw Behemoth, Blackmaw Hold", alts:[["Flamebreak Talisman (Alt BiS)",null,"Unbound Spirit, Blackmaw Hold"],["Heart of Wyrmthalak (Alt BiS)",null,"Overlord Wyrmthalak, Blackrock Spire"],["Counterattack Lodestone (Alt BiS)",null,"Dire Maul tribute chest"],["Cleansed Vilebranch Medallion (Alt BiS)",null,"The Hinterlands, quest"],["Hand of Justice (Alt BiS)",null,"Emperor Dagran Thaurissan, Blackrock Depths"],["Adaptive Combat Assistant (Great)",null,"Pix Xizzix"],["Bolt's Charged Eyeball (Great)",null,"Bolt, The Shaper's Terrace"]]},
+  "Main hand":{top:"The Unstoppable Force", src:"Exalted: Stormpike Guard or Frostwolf Clan", alts:[["Legionite Glaive (Alt BiS)",null,"Blacksmithing"],["Ice Barbed Spear (Great)",null,"Alterac Valley quest"],["Bonecrusher (Great)",null,"Dire Maul, The Treasure of the Shen'dralar"],["Beastslayer's Trident (Great)",null,"Quest, Alliance or Horde"],["Tuskblade Halberd (Extra)",null,"Bonesnout, Blackmaw Hold"]]},
+  "Ranged":{top:"Idol of the Dream", src:"Enchanting", alts:[["Idol of Ferocity (Great)",null,"Lord Roccor, Blackrock Depths"],["Howling Idol (Great)",null,"Pix Xizzix, Stranglethorn Vale"]]}
+ }},
+
+{id:"rb", short:"RankedBoost", name:"RankedBoost", kind:"list", unit:"dps", total:null, date:"Dec 2026 (price data 26 Dec)",
+ meta:"Pre-raid tab · #1 and visible alternatives",
+ url:"https://rankedboost.com/world-of-warcraft/forever/bis-list/druid/feral-combat/",
+ note:"Shows #1 per slot and visible alternatives by slot, with no percentages or DPS. Truncated after the crafted and solo two-hand list. Ring and trinket pools shown under both slots. Stat weights are a priority order only.",
+ slots:{
+  "Head":{top:"Feralheart Cap", src:"Quest: Saving the Best for Last", alts:[["Eye of Rend",null,"Blackrock Spire"],["Outlaw's Collar",null,"Crafted"],["Warbear Helm",null,"Crafted"],["Blue Suede Hat",null,"Crafted"],["Mask of the Unforgiven",null,"Stratholme"]]},
+  "Neck":{top:"Amulet of the Darkmoon", src:"Darkmoon Faire, 1,200 tickets", alts:[["Mark of Fordring",null,"Quest"],["Pendant of Celerity",null,"Blackrock Spire"],["Sentimental Locket",null,"Alcaz Prison"],["Skibi's Pendant",null,"World drop"]]},
+  "Shoulders":{top:"Truestrike Shoulders", src:"Blackrock Spire: Pyroguard Emberseer", alts:[["Death's Clutch",null,"Scholomance"],["Golden Mantle of the Dawn",null,"Crafted"],["Grovekeeper Mantle",null,"Crafted"],["Feralheart Epaulets",null,"Quest"]]},
+  "Back":{top:"Howler's Furs", src:"Booty Bay vendor (Pix Xizzix)", alts:[["Blackveil Cape",null,"Blackrock Depths"],["Shroud of Domination",null,"Blackrock Spire"],["Shifting Cloak",null,"Crafted"],["Stoneskin Gargoyle Cape",null,"Stratholme"]]},
+  "Chest":{top:"Timbermaw Tunic", src:"Crafted (Leatherworking)", alts:[["Dawn Armor",null,"Crafted"],["Feralheart Tunic",null,"Quest"],["Defias Enforcer's Chest",null,"Alcaz Prison"],["Shadowcraft Tunic",null,"Blackrock Spire"],["Grizzled Pelt",null,"Quest"]]},
+  "Wrists":{top:"Bracers of the Eclipse", src:"Dire Maul: Prince Tortheldrin", alts:[["Wristguards of Renown",null,"Blackrock Depths"],["Feralheart Bands",null,"Quest"],["Deepfury Bracers",null,"World drop"],["Blackmist Armguards",null,"Blackrock Spire"]]},
+  "Hands":{top:"Timbermaw Brawlers", src:"Crafted (Leatherworking)", alts:[["Grovekeeper Mitts",null,"Crafted"],["Prowler's Leather Gauntlets",null,"Crafted"],["Gloves of the Pathfinder",null,"Quest"],["Feralheart Fists",null,"Quest"],["Shadowcraft Gloves",null,"Blackrock Spire"]]},
+  "Waist":{top:"Shifter's Belt", src:"Booty Bay vendor (Pix Xizzix)", alts:[["Feralheart Girdle",null,"Quest"],["Prowler's Leather Waistguard",null,"Crafted"],["Skulker's Leather Waistguard",null,"Crafted"],["Cloudrunner Girdle",null,"Blackrock Spire"]]},
+  "Legs":{top:"Warbear Woolies", src:"Crafted (Leatherworking)", alts:[["Plaguehound Leggings",null,"Stratholme"],["Grovekeeper Leggings",null,"Crafted"],["Grovekeeper Kilt",null,"Crafted"],["Devilsaur Leggings",null,"Crafted"],["Traveler's Leggings",null,"World drop"]]},
+  "Feet":{top:"Grovekeeper Sandals", src:"Crafted (Leatherworking)", alts:[["Swiftwalker Boots",null,"Blackrock Depths"],["Grovekeeper Treads",null,"Crafted"],["Skulker's Leather Boots",null,"Crafted"],["Dawn Treaders",null,"Crafted"],["Feralheart Walkers",null,"Quest"]]},
+  "Ring 1":{top:"Cutthroat's Signet", src:"Booty Bay vendor (Pix Xizzix)", alts:[["Tarnished Elven Ring",null,"Dire Maul"],["Myrmidon's Signet",null,"World drop"],["Engraved Band",null,"Quest"],["Magma Forged Band",null,"Blackrock Depths"]]},
+  "Ring 2":{top:"Blackstone Ring", src:"Maraudon drop", alts:[["Tarnished Elven Ring",null,"Dire Maul"],["Myrmidon's Signet",null,"World drop"],["Engraved Band",null,"Quest"],["Magma Forged Band",null,"Blackrock Depths"]]},
+  "Trinket 1":{top:"Behemoth Bones", src:"Blackmaw Hold drop", alts:[["Smolderweb's Eye",null,"Blackrock Spire"],["Hand of Justice",null,"Blackrock Depths"],["Vigilance Charm",null,"Dire Maul"],["Frozen Heart of the Mountain",null,"Enchanting, Blackrock Spire"]]},
+  "Trinket 2":{top:"Counterattack Lodestone", src:"Dire Maul drop", alts:[["Smolderweb's Eye",null,"Blackrock Spire"],["Hand of Justice",null,"Blackrock Depths"],["Vigilance Charm",null,"Dire Maul"],["Frozen Heart of the Mountain",null,"Enchanting, Blackrock Spire"]]},
+  "Main hand":{top:"Hammer of Thundering Hooves", src:"2H · The Shaper's Terrace: Thunderhoof", alts:[["Bonecrusher",null,"Quest"],["Hammer of the Titans",null,"Crafted"],["Fist of Omokk",null,"Blackrock Spire"],["Slavedriver's Cane",null,"Stratholme"],["Greenhammer (1H, pair with off-hand Tome)",null,"Crafted (Blacksmithing)"]]}
+ }}
+]
+};
+
+// ---------- logic ----------
+const state = {tab:"p1", src:{p1:"cwf", pre:"cwf"}, slot:{p1:"Head", pre:"Head"}, max:15};
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+const srcOf = (t, id) => SOURCES[t].find(s => s.id === id);
+
+// DPS equivalent of an alternative's value, or null when the source gives no figure
+function approx(S, v){
+  if (v == null) return null;
+  if (S.unit === "pct") return S.total ? v / 100 * S.total : null;
+  return v;
+}
+
+function consensus(t, slot){
+  const groups = {};
+  let n = 0;
+  for (const S of SOURCES[t]){
+    const d = S.slots[slot];
+    if (!d || !d.top) continue;
+    n++;
+    (groups[d.top] = groups[d.top] || []).push(S.short);
+  }
+  const ranked = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+  return {best: ranked[0] ? ranked[0][0] : null, count: ranked[0] ? ranked[0][1].length : 0, n, groups};
+}
+
+function agreeClass(c){
+  if (!c.n) return "";
+  if (c.count === c.n) return "ag-all";
+  return c.count * 2 >= c.n ? "ag-most" : "ag-split";
+}
+
+// Where an item drops, when this source does not say: look in the other sources, same slot first
+function findSrc(t, slot, name, exceptId){
+  for (const S of SOURCES[t]){
+    if (S.id === exceptId) continue;
+    const d = S.slots[slot];
+    if (!d) continue;
+    if (d.top === name && d.src) return {src: d.src, from: S.short};
+    for (const a of d.alts) if (a[0] === name && a[2]) return {src: a[2], from: S.short};
+  }
+  for (const S of SOURCES[t]){
+    if (S.id === exceptId) continue;
+    for (const d of Object.values(S.slots)){
+      if (d.top === name && d.src) return {src: d.src, from: S.short};
+      for (const a of d.alts) if (a[0] === name && a[2]) return {src: a[2], from: S.short};
+    }
+  }
+  return null;
+}
+
+function srcLabel(t, S, slot, name, own){
+  if (own) return esc(own);
+  const f = findSrc(t, slot, name, S.id);
+  return f ? `<i>${esc(f.src)}</i> <span class="tag">from ${esc(f.from)}</span>` : "<i>source not given</i>";
+}
+
+function valText(S, v){
+  if (v == null) return '<span class="tag">no figure</span>';
+  const cls = v > 0 ? "pos" : v < 0 ? "neg" : "";
+  if (S.unit === "pct"){
+    const dps = approx(S, v);
+    return `<span class="${cls}">${sgn(v)}%</span> <span style="color:var(--faint)">≈ ${sgn(dps)} DPS</span>`;
+  }
+  return `<span class="${cls}">${sgn(v)} DPS</span>`;
+}
+
+// Alternatives in the source's own order, cut at the max DPS loss and at five rows
+function altRows(S, d, max){
+  const rows = [];
+  let hidden = 0, closest = null;
+  for (const [name, val, own] of d.alts){
+    const dps = approx(S, val);
+    if (dps != null && dps < -max){
+      hidden++;
+      if (!closest) closest = {name, dps};
+      continue;
+    }
+    if (rows.length >= 5){ hidden++; continue; }
+    rows.push({name, val, own, dps});
+  }
+  return {rows, hidden, closest};
+}
+
+// ---------- render ----------
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = Object.keys(SLOTS).map(id =>
+    `<button class="tab" role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${esc(TABLABEL[id])}</button>`).join("");
+}
+
+function renderChips(){
+  const t = state.tab, sel = state.src[t];
+  const chips = [{id:"all", label:"Consensus", sub:"all sources"}].concat(
+    SOURCES[t].map(S => ({id:S.id, label:S.name, sub: S.kind === "sim" ? "sim" : "list"})));
+  document.getElementById("srcbar").innerHTML = chips.map(c =>
+    `<button class="chip" data-src="${c.id}" aria-pressed="${sel === c.id}">${esc(c.label)}<small>${esc(c.sub)}</small></button>`).join("");
+}
+
+function renderSrcMeta(){
+  const t = state.tab, sel = state.src[t];
+  const el = document.getElementById("srcmeta");
+  if (sel === "all"){
+    el.innerHTML = `Consensus of ${SOURCES[t].length} sources on this tab. Pick = most common #1. Sim numbers are not averaged across sources.`;
+    return;
+  }
+  const S = srcOf(t, sel);
+  el.innerHTML = `<b>${esc(S.name)}</b> · ${esc(S.meta)} · updated ${esc(S.date)}` +
+    (S.total ? ` · sim total <b>${S.total.toFixed(1)} DPS</b>` : "") +
+    ` · <a href="${esc(S.url)}" target="_blank" rel="noopener">open source ↗</a>`;
+}
+
+function renderWindow(){
+  const t = state.tab, sel = state.src[t];
+  document.getElementById("window").innerHTML = SLOTS[t].map(slot => {
+    const c = consensus(t, slot);
+    let top, by;
+    if (sel === "all"){
+      top = c.best;
+      by = `${c.count} of ${c.n} sources`;
+    } else {
+      const S = srcOf(t, sel), d = S.slots[slot];
+      top = d ? d.top : null;
+      by = !d ? "no entry" : (d.src || (findSrc(t, slot, d.top, S.id) || {}).src || "");
+    }
+    return `<button class="slot" data-slot="${esc(slot)}" aria-selected="${state.slot[t] === slot}">` +
+      `<span class="sl"><span>${esc(slot)}</span><span class="agree ${agreeClass(c)}">${c.count}/${c.n}</span></span>` +
+      `<span class="it">${top ? esc(top) : "—"}</span>` +
+      `<span class="by">${esc(by)}</span></button>`;
+  }).join("");
+}
+
+function renderPanel(){
+  const t = state.tab, slot = state.slot[t], sel = state.src[t];
+  const c = consensus(t, slot);
+  let h = `<h2>${esc(slot)}</h2>`;
+
+  if (sel === "all"){
+    h += `<div class="sub">Consensus across ${c.n} sources</div>`;
+    h += `<div class="pick"><div class="lbl">Most common pick</div><div class="nm">${esc(c.best || "—")}</div>` +
+         `<div class="by">${c.count} of ${c.n} sources</div></div>`;
+    h += `<table class="others">` + Object.entries(c.groups).sort((a, b) => b[1].length - a[1].length).map(([name, who]) =>
+      `<tr><td>${esc(name)}</td><td class="${name === c.best ? "same" : "diff"}">${esc(who.join(", "))}</td></tr>`).join("") + `</table>`;
+    h += `<p class="sub" style="margin-top:12px">Pick a source above to see its alternatives and sim gaps.</p>`;
+    document.getElementById("panel").innerHTML = h;
+    return;
+  }
+
+  const S = srcOf(t, sel), d = S.slots[slot];
+  h += `<div class="sub">${esc(S.name)} · ${esc(S.meta)}</div>`;
+  if (!d){
+    h += `<p>${esc(S.name)} has no ${esc(slot)} entry.</p>`;
+  } else {
+    h += `<div class="pick"><div class="lbl">${esc(S.short)} #1</div><div class="nm">${esc(d.top)}</div>` +
+         `<div class="by">${srcLabel(t, S, slot, d.top, d.src)}</div>` +
+         `<div class="by">${c.groups[d.top].length} of ${c.n} sources pick this</div></div>`;
+
+    const hasNumbers = d.alts.some(a => a[1] != null);
+    if (hasNumbers){
+      h += `<label class="controls">Max DPS loss <input type="range" id="maxloss" min="0" max="40" step="1" value="${state.max}"> <b>${state.max}</b></label>`;
+    }
+    const {rows, hidden, closest} = altRows(S, d, state.max);
+    if (!d.alts.length){
+      h += `<p class="sub">${esc(S.name)} lists no alternatives for this slot.</p>`;
+    } else {
+      h += `<ul class="alts">` + rows.map(r =>
+        `<li><span class="n">${esc(r.name)}${r.val != null && r.val > 0 ? ' <span class="tag up">above #1</span>' : ""}</span>` +
+        `<span class="d">${valText(S, r.val)}</span>` +
+        `<span class="s">${srcLabel(t, S, slot, r.name, r.own)}</span></li>`).join("") + `</ul>`;
+      if (hidden){
+        h += `<p class="sub" style="margin-top:8px">${hidden} more not shown` +
+             (closest ? ` (next one out: ${esc(closest.name)} ${sgn(closest.dps)} DPS)` : "") +
+             `. Raise the max loss to see them.</p>`;
+      }
+    }
+
+    h += `<div class="h3">Other sources' #1</div><table class="others">` +
+      SOURCES[t].filter(o => o.id !== S.id).map(o => {
+        const od = o.slots[slot];
+        if (!od || !od.top) return `<tr><td>${esc(o.short)}</td><td style="color:var(--faint)">no entry</td></tr>`;
+        const same = od.top === d.top;
+        return `<tr><td>${esc(o.short)}</td><td class="${same ? "same" : "diff"}">${same ? "= " : ""}${esc(od.top)}</td></tr>`;
+      }).join("") + `</table>`;
+  }
+  document.getElementById("panel").innerHTML = h;
+}
+
+function renderMatrix(){
+  const t = state.tab, S = SOURCES[t];
+  let h = `<table class="mx"><thead><tr><th>Slot</th>` + S.map(s => `<th>${esc(s.short)}</th>`).join("") +
+          `<th>Agree</th></tr></thead><tbody>`;
+  for (const slot of SLOTS[t]){
+    const c = consensus(t, slot);
+    h += `<tr><td>${esc(slot)}</td>` + S.map(s => {
+      const d = s.slots[slot];
+      if (!d || !d.top) return `<td class="miss">—</td>`;
+      return `<td class="${d.top === c.best ? "same" : "diff"}">${esc(d.top)}</td>`;
+    }).join("") + `<td><span class="agree ${agreeClass(c)}">${c.count}/${c.n}</span></td></tr>`;
+  }
+  document.getElementById("matrix").innerHTML = h + `</tbody></table>`;
+}
+
+function renderSources(){
+  document.getElementById("srcList").innerHTML = SOURCES[state.tab].map(S =>
+    `<li><a href="${esc(S.url)}" target="_blank" rel="noopener">${esc(S.name)}</a> · ${S.kind === "sim" ? "sim" : "list"}` +
+    (S.total ? ` · total ${S.total.toFixed(1)} DPS` : "") + ` · ${esc(S.date)}<br>` +
+    `<span class="fine">${esc(S.note)}</span></li>`).join("");
+}
+
+function writeHash(){
+  if (typeof history !== "undefined" && history.replaceState)
+    history.replaceState(null, "", "#" + state.tab + "/" + state.src[state.tab] + "/" + encodeURIComponent(state.slot[state.tab]));
+}
+
+function readHash(){
+  if (typeof location === "undefined" || !location.hash) return;
+  const [t, s, sl] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (SLOTS[t]) state.tab = t;
+  if (s && (s === "all" || srcOf(state.tab, s))) state.src[state.tab] = s;
+  if (sl && SLOTS[state.tab].includes(sl)) state.slot[state.tab] = sl;
+}
+
+function renderAll(){
+  renderTabs(); renderChips(); renderSrcMeta(); renderWindow(); renderPanel(); renderMatrix(); renderSources(); writeHash();
+}
+
+if (typeof document !== "undefined"){
+  readHash();
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-tab],[data-src],[data-slot]");
+    if (!el) return;
+    if (el.dataset.tab) state.tab = el.dataset.tab;
+    else if (el.dataset.src) state.src[state.tab] = el.dataset.src;
+    else if (el.dataset.slot) state.slot[state.tab] = el.dataset.slot;
+    renderAll();
+  });
+  document.addEventListener("change", e => {
+    if (e.target && e.target.id === "maxloss"){
+      state.max = +e.target.value;
+      renderPanel();
+    }
+  });
+  renderAll();
+}
+</script>
+</body>
+</html>
