@@ -527,20 +527,94 @@ function slotBtn(t, slot, right){
   return `<button class="slot${right ? " r" : ""}" data-slot="${esc(slot)}" aria-selected="${state.slot[t] === slot}">${right ? tx + ico : ico + tx}</button>`;
 }
 
+// DPS of each item in one sim's list, measured against that sim's #1 (the #1 itself is 0)
+function simValues(S, slot){
+  const d = S.slots[slot];
+  if (!d) return null;
+  const m = {};
+  m[d.top] = 0;
+  for (const [name, val] of d.alts) if (val != null && m[name] === undefined) m[name] = approx(S, val);
+  return m;
+}
+
+// DPS difference between two items, taken from the first sim that lists both
+function diffVs(t, slot, X, Y){
+  for (const S of SOURCES[t]){
+    if (S.kind !== "sim") continue;
+    const m = simValues(S, slot);
+    if (!m || m[X] === undefined || m[Y] === undefined) continue;
+    return {delta: m[Y] - m[X], from: S.short};
+  }
+  return null;
+}
+
+// Every sim-listed item for this slot, measured against the best estimate X
+function consensusDiffs(t, slot, X, max){
+  const names = new Set();
+  for (const S of SOURCES[t]){
+    if (S.kind !== "sim") continue;
+    const d = S.slots[slot];
+    if (!d) continue;
+    names.add(d.top);
+    for (const a of d.alts) names.add(a[0]);
+  }
+  names.delete(X);
+  const all = [...names].map(name => {
+    const r = X ? diffVs(t, slot, X, name) : null;
+    return r ? {name, delta: r.delta, from: r.from} : null;
+  }).filter(Boolean);
+  const ups = all.filter(r => r.delta > 0).sort((a, b) => b.delta - a.delta);
+  const down = all.filter(r => r.delta <= 0).sort((a, b) => b.delta - a.delta);
+  const within = down.filter(r => -r.delta <= max);
+  return {all, ups, rows: within.slice(0, 5), hidden: down.length - within.length + Math.max(0, within.length - 5)};
+}
+
+function groupCount(c, name){ return c.groups[name] ? c.groups[name].length : 0; }
+
+function maxCtl(){
+  return `<div class="ctl">Max DPS loss <input type="range" id="maxloss" min="0" max="40" step="1" value="${state.max}"><b id="maxval">${state.max}</b></div>`;
+}
+
+function consensusAltRows(t, slot){
+  const c = consensus(t, slot);
+  const diffs = consensusDiffs(t, slot, c.best, state.max);
+  if (!diffs.all.length) return `<div class="tiny">No sim lists the best-estimate pick, so there are no DPS differences to show.</div>`;
+  if (!diffs.rows.length) return `<div class="tiny">${diffs.hidden ? diffs.hidden + " alternatives are beyond the max DPS loss. Raise it to see them." : "No sim lists an alternative for this slot."}</div>`;
+  const scale = Math.max(1, ...diffs.rows.map(r => -r.delta));
+  return diffs.rows.map((r, i) => {
+    const n = groupCount(c, r.name);
+    return `<div class="alt"><span class="rk">${i + 1}</span><span class="an">${esc(r.name)}</span>` +
+      `<span class="av">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span>` +
+      `<div class="bar"><i style="width:${(-r.delta / scale * 100).toFixed(1)}%"></i></div>` +
+      `<div class="ad">${esc(r.from)} sim${n ? " · picked by " + n + " of " + c.n : ""}</div></div>`;
+  }).join("") + (diffs.hidden ? `<div class="tiny">${diffs.hidden} more not shown. Raise the max DPS loss to see them.</div>` : "");
+}
+
 function consensusPanel(t, slot){
   const c = consensus(t, slot);
-  const others = Object.entries(c.groups).filter(([n]) => n !== c.best).sort((a, b) => b[1].length - a[1].length);
+  const diffs = consensusDiffs(t, slot, c.best, state.max);
   const top = c.best ? dropFor(t, slot, c.best) : null;
+  const others = Object.entries(c.groups).filter(([n]) => n !== c.best).sort((a, b) => b[1].length - a[1].length);
   let h = `<div class="phead"><h3>${esc(slot)}</h3><span class="hr">${c.count}/${c.n} sources agree</span></div>`;
   h += `<div class="card"><div class="k">Best estimate</div><div class="n">${esc(c.best || "—")}</div>` +
        `<div class="d">${top ? esc(top.src) + " · " : ""}${c.count} of ${c.n} sources pick this</div></div>`;
+  if (diffs.ups.length){
+    h += `<div class="card up"><div class="k">Upgrade</div><div class="d">Sims rate these above the best estimate</div>` +
+      diffs.ups.map(r => `<div class="alt"><span class="rk"></span><span class="an">${esc(r.name)}</span>` +
+        `<span class="av up">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span>` +
+        `<div class="ad">${esc(r.from)} sim · picked by ${groupCount(c, r.name)} of ${c.n}</div></div>`).join("") + `</div>`;
+  }
+  h += `<div class="h5">Alternatives, DPS vs best estimate</div>`;
+  if (diffs.all.length) h += maxCtl();
+  h += `<div id="altlist">${consensusAltRows(t, slot)}</div>`;
   if (others.length){
-    h += `<div class="h5">Other picks</div>` + others.map(([n, who]) =>
-      `<div class="alt"><span class="rk"></span><span class="an">${esc(n)}</span><span class="av">${who.length}/${c.n}</span>` +
-      `<div class="bar"><i class="n" style="width:${(who.length / c.n * 100).toFixed(1)}%"></i></div>` +
-      `<div class="ad">${esc(who.join(", "))}</div></div>`).join("");
-  } else {
-    h += `<div class="tiny">Every source picks the same item.</div>`;
+    h += `<div class="h5">Other picks</div>` + others.map(([n, who]) => {
+      const dd = diffs.all.find(r => r.name === n);
+      const dtxt = dd ? " · " + (dd.from === "Bisbeard" ? "≈ " : "") + sgn(dd.delta) + " DPS vs best (" + esc(dd.from) + ")" : "";
+      return `<div class="alt"><span class="rk"></span><span class="an">${esc(n)}</span><span class="av">${who.length}/${c.n}</span>` +
+        `<div class="bar"><i class="n" style="width:${(who.length / c.n * 100).toFixed(1)}%"></i></div>` +
+        `<div class="ad">${esc(who.join(", "))}${dtxt}</div></div>`;
+    }).join("");
   }
   h += `<div class="tiny">Ties go to the sims. Bars show the share of sources.</div>`;
   return h;
@@ -634,13 +708,18 @@ function render(){
 
 // Slider changes update only the alternatives list, so the slider keeps focus while dragging
 function refreshAlts(){
-  const t = state.tab, sel = state.src[t];
-  if (sel === "all" || sel === "matrix") return;
-  const S = srcOf(t, sel), slot = state.slot[t], d = S.slots[slot];
+  const t = state.tab, sel = state.src[t], slot = state.slot[t];
   const list = document.getElementById("altlist");
-  if (!d || !list) return;
-  list.innerHTML = altList(t, S, slot, d);
-  document.getElementById("maxval").textContent = state.max;
+  if (!list || sel === "matrix") return;
+  if (sel === "all"){
+    list.innerHTML = consensusAltRows(t, slot);
+  } else {
+    const S = srcOf(t, sel), d = S.slots[slot];
+    if (!d) return;
+    list.innerHTML = altList(t, S, slot, d);
+  }
+  const mv = document.getElementById("maxval");
+  if (mv) mv.textContent = state.max;
 }
 
 if (typeof document !== "undefined"){
