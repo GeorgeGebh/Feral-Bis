@@ -3,136 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forever Feral Druid DPS BiS, every source</title>
+<title>Forever Feral Druid DPS BiS, best estimate</title>
 <style>
-:root{
-  --bg:#0c0b09; --panel:#16140f; --panel2:#1d1a14; --line:#3a3226;
-  --text:#efe7d6; --muted:#a79c86; --faint:#6f6553;
-  --gold:#e6b656; --gold2:#b8862f; --green:#8fd694; --red:#e8726a; --amber:#f0c25a; --up:#9ee6a0;
-}
+:root{--bg:#0c0b09;--panel:#16140f;--panel2:#1d1a14;--line:#3a3226;--text:#efe7d6;--muted:#a79c86;--faint:#6f6553;--gold:#e6b656;--green:#8fd694;--red:#e8726a;--amber:#f0c25a}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background-image:radial-gradient(1200px 500px at 50% -120px,#2a2112 0%,transparent 70%);min-height:100vh}
-.wrap{max-width:1320px;margin:0 auto;padding:28px 16px 60px}
-header{display:grid;grid-template-columns:1fr minmax(260px,380px);gap:20px;align-items:end;margin-bottom:6px}
+body{min-height:100vh;background-image:radial-gradient(1200px 500px at 50% -120px,#2a2112 0%,transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
 .kicker{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin:0 0 6px}
 h1{font:600 30px/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px}
-.lede{color:var(--muted);margin:0;max-width:72ch}
-.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:13px;margin:0}
-.note b{color:var(--text)}
-.tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.lede{color:var(--muted);margin:0;max-width:76ch}
+.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
 .tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit}
 .tab[aria-selected=true]{color:#120e06;background:var(--gold);border-color:var(--gold);font-weight:600}
-.srcbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
-.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
-.chip small{color:var(--faint);margin-left:6px}
-.chip[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.srcmeta{color:var(--muted);font-size:13px;margin:4px 0 16px;min-height:20px}
-.srcmeta a,.sec a{color:var(--gold)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:18px;align-items:start}
-.window{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.slot{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px;min-height:66px}
-.slot:hover{border-color:#5a4c36}
-.slot[aria-selected=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.slot .sl{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.slot .it{font-weight:600}
-.slot .by{color:var(--faint);font-size:12px}
-.agree{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid;text-transform:none;letter-spacing:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 14px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+th,td{border-top:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+thead th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-top:none}
+tbody th{color:var(--muted);font-weight:500;white-space:nowrap;width:110px}
+td.pick{font-size:15px;font-weight:600;color:var(--text);white-space:nowrap}
+.who{color:var(--faint);font-size:12px}
+.others div{margin:0 0 4px}
+.agree{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid;white-space:nowrap}
 .ag-all{color:var(--green);border-color:#3c6b41}
 .ag-most{color:var(--amber);border-color:#7a5e22}
 .ag-split{color:var(--red);border-color:#7a3430}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:12px}
-.panel h2{font:600 20px Georgia,serif;margin:0 0 4px}
-.panel .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
-.pick{background:var(--panel2);border:1px solid var(--gold2);border-radius:10px;padding:12px;margin-bottom:12px}
-.pick .lbl{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.pick .nm{font-size:17px;font-weight:600;margin-top:2px}
-.pick .by{color:var(--muted);font-size:13px;margin-top:3px}
-.controls{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--muted);font-size:13px}
-.controls input{accent-color:var(--gold);flex:1}
-.alts{list-style:none;padding:0;margin:0}
-.alts li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 2px;border-top:1px solid var(--line)}
-.alts .n{font-weight:500}
-.alts .d{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
-.alts .s{grid-column:1/-1;color:var(--faint);font-size:12px}
-.tag{font-size:11px;padding:0 6px;border-radius:999px;border:1px solid var(--line);margin-left:4px;color:var(--muted);white-space:nowrap}
-.tag.up{color:var(--up);border-color:#3a6a40}
-.neg{color:var(--red)}
-.pos{color:var(--up)}
-.others{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-.others td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top}
-.others td:first-child{color:var(--muted);width:34%}
-.others .same{color:var(--green)}
-.others .diff{color:var(--text)}
-.others .diff::before{content:"≠ ";color:var(--red)}
-.h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 4px}
-.matrix,.sec{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.matrix h2,.sec h2{font:600 22px Georgia,serif;margin:0 0 4px}
-.matrix p.sub,.sec p.sub{color:var(--muted);margin:0 0 12px;font-size:13px}
-.mxwrap{overflow:auto}
-table.mx{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
-table.mx th,table.mx td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-table.mx th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-top:none}
-table.mx td.same{color:var(--green)}
-table.mx td.diff::before{content:"≠ ";color:var(--red)}
-table.mx td.miss{color:var(--faint)}
-.sec ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
-.sec li{margin:6px 0}
-.sec b{color:var(--text)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.two .sec{margin-top:0}
-.fine{color:var(--faint);font-size:12px}
-@media (max-width:920px){header{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.panel{position:static}.two{grid-template-columns:1fr}}
-@media (max-width:560px){.window{grid-template-columns:1fr}}
+.foot{color:var(--faint);font-size:12px;margin:14px 0 0;max-width:96ch}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div>
-    <p class="kicker">WoW Forever · Feral druid · DPS (cat)</p>
-    <h1>Feral BiS, every source side by side</h1>
-    <p class="lede">Phase 1 raid and pre-raid lists from every feral DPS source I could read, with each source's gap to its own #1 where it gives one. Same layout idea as the xnwlk warlock sheet, built from scratch with its own data.</p>
-  </div>
-  <aside class="note"><b>Compare sim gaps only inside one source.</b> Each sim uses its own fight, doll, talents and build, so a -10 DPS gap in one tells you nothing about another. Bisbeard gives % loss; here it is converted to DPS on its own total. Data as read on 27 Dec 2026.</aside>
-</header>
-
-<nav class="tabs" id="tabs" role="tablist"></nav>
-<div class="srcbar" id="srcbar" role="group" aria-label="Source"></div>
-<div class="srcmeta" id="srcmeta"></div>
-
-<div class="grid">
-  <section class="window" id="window" aria-label="Slots"></section>
-  <aside class="panel" id="panel" aria-live="polite"></aside>
+  <p class="kicker">WoW Forever · Feral druid · DPS (cat)</p>
+  <h1>Feral BiS, best estimate</h1>
+  <p class="lede">One pick per slot: the most common #1 across the feral sources. Ties go to the earliest source listed, and the sims are listed first. Sim gaps are only comparable inside one source, so none are shown.</p>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="card"><table id="best"></table></div>
+  <p class="foot" id="foot"></p>
 </div>
-
-<section class="matrix">
-  <h2>Where the sources agree</h2>
-  <p class="sub">Green = same pick as the most common one for that slot. ≠ = a different pick. The count on each slot card uses the same test.</p>
-  <div class="mxwrap" id="matrix"></div>
-</section>
-
-<section class="two" style="margin-top:26px">
-  <div class="sec">
-    <h2>Sources</h2>
-    <p class="sub">Each name opens the page the numbers came from. Shown for the tab you are on.</p>
-    <ul id="srcList"></ul>
-  </div>
-  <div class="sec">
-    <h2>Not used, and why</h2>
-    <ul>
-      <li><b>Wowhead, Forever feral BiS:</b> its pages are JavaScript-driven, and I could not read the item tables from them.</li>
-      <li><b>Mobalytics:</b> not checked for feral here.</li>
-      <li><b>Method (Aprikat):</b> the BiS section says the gear is still unknown, so nothing to use.</li>
-      <li><b>Timesaver:</b> only a search snippet was readable (a Blackfury pre-raid build). Not a full list, so not in the tables.</li>
-      <li><b>ConquestCapped:</b> only the summary was readable (a slow two-hand mace build, 151 Str / 202 Agi / 76 AP / 6% crit / 1% hit). Not a full list, so not in the tables.</li>
-      <li><b>Archon, u.gg and the older Wowhead guides:</b> cover other expansions, so excluded.</li>
-    </ul>
-    <p class="fine" style="margin-top:12px">Sim numbers are not averaged across sources. Mixed-unit deltas are converted only inside the source that gave them.</p>
-  </div>
-</section>
-</div>
-
 <script>
 const TABLABEL = {p1:"Phase 1 raid", pre:"Pre-raid"};
 const SLOTS = {
@@ -376,20 +283,18 @@ pre: [
 ]
 };
 
-// ---------- logic ----------
-const state = {tab:"p1", src:{p1:"cwf", pre:"cwf"}, slot:{p1:"Head", pre:"Head"}, max:15};
+
+
+const TABS = [["p1","Phase 1 raid"],["pre","Pre-raid"]];
+const FOOT = {
+  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only).",
+  pre: "Sources: Classic WoW Forever and SixtySim (sims); Coach Carry and RankedBoost (lists). Not used: Wowhead, Method, Mobalytics, Timesaver and ConquestCapped, for the same reasons as Phase 1. SixtySim's pre-raid labels conflict, so its picks carry that caveat. Off-hand is not in the table because only RankedBoost lists one."
+};
+const state = {tab:"p1"};
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
-const srcOf = (t, id) => SOURCES[t].find(s => s.id === id);
 
-// DPS equivalent of an alternative's value, or null when the source gives no figure
-function approx(S, v){
-  if (v == null) return null;
-  if (S.unit === "pct") return S.total ? v / 100 * S.total : null;
-  return v;
-}
-
+// Most common #1 across sources for one slot. Ties go to the group seen first (sims are listed first).
 function consensus(t, slot){
   const groups = {};
   let n = 0;
@@ -409,216 +314,54 @@ function agreeClass(c){
   return c.count * 2 >= c.n ? "ag-most" : "ag-split";
 }
 
-// Where an item drops, when this source does not say: look in the other sources, same slot first
-function findSrc(t, slot, name, exceptId){
+// Where the pick drops: the source's own note first, then any alternative entry for the same item in that slot
+function dropFor(t, slot, name){
   for (const S of SOURCES[t]){
-    if (S.id === exceptId) continue;
     const d = S.slots[slot];
-    if (!d) continue;
-    if (d.top === name && d.src) return {src: d.src, from: S.short};
-    for (const a of d.alts) if (a[0] === name && a[2]) return {src: a[2], from: S.short};
+    if (d && d.top === name && d.src) return {src: d.src, from: S.short};
   }
   for (const S of SOURCES[t]){
-    if (S.id === exceptId) continue;
-    for (const d of Object.values(S.slots)){
-      if (d.top === name && d.src) return {src: d.src, from: S.short};
-      for (const a of d.alts) if (a[0] === name && a[2]) return {src: a[2], from: S.short};
-    }
+    const d = S.slots[slot];
+    if (!d) continue;
+    for (const a of d.alts) if (a[0] === name && a[2]) return {src: a[2], from: S.short};
   }
   return null;
 }
 
-function srcLabel(t, S, slot, name, own){
-  if (own) return esc(own);
-  const f = findSrc(t, slot, name, S.id);
-  return f ? `<i>${esc(f.src)}</i> <span class="tag">from ${esc(f.from)}</span>` : "<i>source not given</i>";
-}
-
-function valText(S, v){
-  if (v == null) return '<span class="tag">no figure</span>';
-  const cls = v > 0 ? "pos" : v < 0 ? "neg" : "";
-  if (S.unit === "pct"){
-    const dps = approx(S, v);
-    return `<span class="${cls}">${sgn(v)}%</span> <span style="color:var(--faint)">≈ ${sgn(dps)} DPS</span>`;
-  }
-  return `<span class="${cls}">${sgn(v)} DPS</span>`;
-}
-
-// Alternatives in the source's own order, cut at the max DPS loss and at five rows
-function altRows(S, d, max){
-  const rows = [];
-  let hidden = 0, closest = null;
-  for (const [name, val, own] of d.alts){
-    const dps = approx(S, val);
-    if (dps != null && dps < -max){
-      hidden++;
-      if (!closest) closest = {name, dps};
-      continue;
-    }
-    if (rows.length >= 5){ hidden++; continue; }
-    rows.push({name, val, own, dps});
-  }
-  return {rows, hidden, closest};
-}
-
-// ---------- render ----------
-function renderTabs(){
-  document.getElementById("tabs").innerHTML = Object.keys(SLOTS).map(id =>
-    `<button class="tab" role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${esc(TABLABEL[id])}</button>`).join("");
-}
-
-function renderChips(){
-  const t = state.tab, sel = state.src[t];
-  const chips = [{id:"all", label:"Consensus", sub:"all sources"}].concat(
-    SOURCES[t].map(S => ({id:S.id, label:S.name, sub: S.kind === "sim" ? "sim" : "list"})));
-  document.getElementById("srcbar").innerHTML = chips.map(c =>
-    `<button class="chip" data-src="${c.id}" aria-pressed="${sel === c.id}">${esc(c.label)}<small>${esc(c.sub)}</small></button>`).join("");
-}
-
-function renderSrcMeta(){
-  const t = state.tab, sel = state.src[t];
-  const el = document.getElementById("srcmeta");
-  if (sel === "all"){
-    el.innerHTML = `Consensus of ${SOURCES[t].length} sources on this tab. Pick = most common #1. Sim numbers are not averaged across sources.`;
-    return;
-  }
-  const S = srcOf(t, sel);
-  el.innerHTML = `<b>${esc(S.name)}</b> · ${esc(S.meta)} · updated ${esc(S.date)}` +
-    (S.total ? ` · sim total <b>${S.total.toFixed(1)} DPS</b>` : "") +
-    ` · <a href="${esc(S.url)}" target="_blank" rel="noopener">open source ↗</a>`;
-}
-
-function renderWindow(){
-  const t = state.tab, sel = state.src[t];
-  document.getElementById("window").innerHTML = SLOTS[t].map(slot => {
-    const c = consensus(t, slot);
-    let top, by;
-    if (sel === "all"){
-      top = c.best;
-      by = `${c.count} of ${c.n} sources`;
-    } else {
-      const S = srcOf(t, sel), d = S.slots[slot];
-      top = d ? d.top : null;
-      by = !d ? "no entry" : (d.src || (findSrc(t, slot, d.top, S.id) || {}).src || "");
-    }
-    return `<button class="slot" data-slot="${esc(slot)}" aria-selected="${state.slot[t] === slot}">` +
-      `<span class="sl"><span>${esc(slot)}</span><span class="agree ${agreeClass(c)}">${c.count}/${c.n}</span></span>` +
-      `<span class="it">${top ? esc(top) : "—"}</span>` +
-      `<span class="by">${esc(by)}</span></button>`;
-  }).join("");
-}
-
-function renderPanel(){
-  const t = state.tab, slot = state.slot[t], sel = state.src[t];
+function row(t, slot){
   const c = consensus(t, slot);
-  let h = `<h2>${esc(slot)}</h2>`;
-
-  if (sel === "all"){
-    h += `<div class="sub">Consensus across ${c.n} sources</div>`;
-    h += `<div class="pick"><div class="lbl">Most common pick</div><div class="nm">${esc(c.best || "—")}</div>` +
-         `<div class="by">${c.count} of ${c.n} sources</div></div>`;
-    h += `<table class="others">` + Object.entries(c.groups).sort((a, b) => b[1].length - a[1].length).map(([name, who]) =>
-      `<tr><td>${esc(name)}</td><td class="${name === c.best ? "same" : "diff"}">${esc(who.join(", "))}</td></tr>`).join("") + `</table>`;
-    h += `<p class="sub" style="margin-top:12px">Pick a source above to see its alternatives and sim gaps.</p>`;
-    document.getElementById("panel").innerHTML = h;
-    return;
-  }
-
-  const S = srcOf(t, sel), d = S.slots[slot];
-  h += `<div class="sub">${esc(S.name)} · ${esc(S.meta)}</div>`;
-  if (!d){
-    h += `<p>${esc(S.name)} has no ${esc(slot)} entry.</p>`;
-  } else {
-    h += `<div class="pick"><div class="lbl">${esc(S.short)} #1</div><div class="nm">${esc(d.top)}</div>` +
-         `<div class="by">${srcLabel(t, S, slot, d.top, d.src)}</div>` +
-         `<div class="by">${c.groups[d.top].length} of ${c.n} sources pick this</div></div>`;
-
-    const hasNumbers = d.alts.some(a => a[1] != null);
-    if (hasNumbers){
-      h += `<label class="controls">Max DPS loss <input type="range" id="maxloss" min="0" max="40" step="1" value="${state.max}"> <b>${state.max}</b></label>`;
-    }
-    const {rows, hidden, closest} = altRows(S, d, state.max);
-    if (!d.alts.length){
-      h += `<p class="sub">${esc(S.name)} lists no alternatives for this slot.</p>`;
-    } else {
-      h += `<ul class="alts">` + rows.map(r =>
-        `<li><span class="n">${esc(r.name)}${r.val != null && r.val > 0 ? ' <span class="tag up">above #1</span>' : ""}</span>` +
-        `<span class="d">${valText(S, r.val)}</span>` +
-        `<span class="s">${srcLabel(t, S, slot, r.name, r.own)}</span></li>`).join("") + `</ul>`;
-      if (hidden){
-        h += `<p class="sub" style="margin-top:8px">${hidden} more not shown` +
-             (closest ? ` (next one out: ${esc(closest.name)} ${sgn(closest.dps)} DPS)` : "") +
-             `. Raise the max loss to see them.</p>`;
-      }
-    }
-
-    h += `<div class="h3">Other sources' #1</div><table class="others">` +
-      SOURCES[t].filter(o => o.id !== S.id).map(o => {
-        const od = o.slots[slot];
-        if (!od || !od.top) return `<tr><td>${esc(o.short)}</td><td style="color:var(--faint)">no entry</td></tr>`;
-        const same = od.top === d.top;
-        return `<tr><td>${esc(o.short)}</td><td class="${same ? "same" : "diff"}">${same ? "= " : ""}${esc(od.top)}</td></tr>`;
-      }).join("") + `</table>`;
-  }
-  document.getElementById("panel").innerHTML = h;
+  const drop = c.best ? dropFor(t, slot, c.best) : null;
+  const others = Object.entries(c.groups)
+    .filter(([name]) => name !== c.best)
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([name, who]) => `<div>${esc(name)} <span class="who">(${esc(who.join(", "))})</span></div>`)
+    .join("");
+  return `<tr>` +
+    `<th scope="row">${esc(slot)}</th>` +
+    `<td class="pick">${esc(c.best || "—")}</td>` +
+    `<td>${drop ? esc(drop.src) + ` <span class="who">(${esc(drop.from)})</span>` : '<span class="who">source not given</span>'}</td>` +
+    `<td><span class="agree ${agreeClass(c)}">${c.count}/${c.n}</span></td>` +
+    `<td class="others">${others || '<span class="who">all agree</span>'}</td>` +
+    `</tr>`;
 }
 
-function renderMatrix(){
-  const t = state.tab, S = SOURCES[t];
-  let h = `<table class="mx"><thead><tr><th>Slot</th>` + S.map(s => `<th>${esc(s.short)}</th>`).join("") +
-          `<th>Agree</th></tr></thead><tbody>`;
-  for (const slot of SLOTS[t]){
-    const c = consensus(t, slot);
-    h += `<tr><td>${esc(slot)}</td>` + S.map(s => {
-      const d = s.slots[slot];
-      if (!d || !d.top) return `<td class="miss">—</td>`;
-      return `<td class="${d.top === c.best ? "same" : "diff"}">${esc(d.top)}</td>`;
-    }).join("") + `<td><span class="agree ${agreeClass(c)}">${c.count}/${c.n}</span></td></tr>`;
-  }
-  document.getElementById("matrix").innerHTML = h + `</tbody></table>`;
-}
-
-function renderSources(){
-  document.getElementById("srcList").innerHTML = SOURCES[state.tab].map(S =>
-    `<li><a href="${esc(S.url)}" target="_blank" rel="noopener">${esc(S.name)}</a> · ${S.kind === "sim" ? "sim" : "list"}` +
-    (S.total ? ` · total ${S.total.toFixed(1)} DPS` : "") + ` · ${esc(S.date)}<br>` +
-    `<span class="fine">${esc(S.note)}</span></li>`).join("");
-}
-
-function writeHash(){
-  if (typeof history !== "undefined" && history.replaceState)
-    history.replaceState(null, "", "#" + state.tab + "/" + state.src[state.tab] + "/" + encodeURIComponent(state.slot[state.tab]));
-}
-
-function readHash(){
-  if (typeof location === "undefined" || !location.hash) return;
-  const [t, s, sl] = decodeURIComponent(location.hash.slice(1)).split("/");
-  if (SLOTS[t]) state.tab = t;
-  if (s && (s === "all" || srcOf(state.tab, s))) state.src[state.tab] = s;
-  if (sl && SLOTS[state.tab].includes(sl)) state.slot[state.tab] = sl;
-}
-
-function renderAll(){
-  renderTabs(); renderChips(); renderSrcMeta(); renderWindow(); renderPanel(); renderMatrix(); renderSources(); writeHash();
+function render(){
+  document.getElementById("tabs").innerHTML = TABS.map(([id, label]) =>
+    `<button class="tab" role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${esc(label)}</button>`).join("");
+  document.getElementById("best").innerHTML =
+    `<thead><tr><th>Slot</th><th>Best estimate</th><th>Where it drops</th><th>Agree</th><th>Other picks</th></tr></thead>` +
+    `<tbody>${SLOTS[state.tab].map(slot => row(state.tab, slot)).join("")}</tbody>`;
+  document.getElementById("foot").textContent = FOOT[state.tab];
 }
 
 if (typeof document !== "undefined"){
-  readHash();
   document.addEventListener("click", e => {
-    const el = e.target.closest("[data-tab],[data-src],[data-slot]");
+    const el = e.target.closest("[data-tab]");
     if (!el) return;
-    if (el.dataset.tab) state.tab = el.dataset.tab;
-    else if (el.dataset.src) state.src[state.tab] = el.dataset.src;
-    else if (el.dataset.slot) state.slot[state.tab] = el.dataset.slot;
-    renderAll();
+    state.tab = el.dataset.tab;
+    render();
   });
-  document.addEventListener("change", e => {
-    if (e.target && e.target.id === "maxloss"){
-      state.max = +e.target.value;
-      renderPanel();
-    }
-  });
-  renderAll();
+  render();
 }
 </script>
 </body>
