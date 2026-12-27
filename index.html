@@ -49,6 +49,9 @@ h1{font:700 28px/1.2 Cinzel,Georgia,serif;margin:4px 0 14px}
 .ico svg{width:36px;height:36px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ico img{width:100%;height:100%;object-fit:cover;display:block}
 .card .n a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint)}
+.card .n a.q1{color:#fff}.card .n a.q2{color:#1eff00}.card .n a.q3{color:#0070dd}.card .n a.q4{color:#a335ee}.card .n a.q5{color:#ff8000}
+.nm.q1{color:#fff}.nm.q2{color:#1eff00}.nm.q3{color:#0070dd}.nm.q4{color:#a335ee}.nm.q5{color:#ff8000}
+.ico.q2{border-color:#1eff00}.ico.q3{border-color:#0070dd}.ico.q4{border-color:#a335ee;box-shadow:0 0 8px -2px #a335ee}.ico.q5{border-color:#ff8000;box-shadow:0 0 8px -2px #ff8000}
 .tx{display:flex;flex-direction:column;min-width:0}
 .nm{font-weight:600;color:#cfe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -383,27 +386,42 @@ const ICON = {
   "Trinket 2": TRINKET
 };
 // Wowhead item IDs (from the Wowhead URLs). icon = Icy Veins' icon file, where known.
+// q = item quality from Wowhead: 2 Uncommon (green), 3 Rare (blue), 4 Epic (purple), 5 Legendary (orange)
 const ITEMS = {
-  "Thaloruun, Crown of the Wild King": {id: 278488, icon: "7813852.webp"},
-  "Sorlandris": {id: 278477, icon: "7957678.webp"},
-  "Gloves of Stolen Divinity": {id: 280209, icon: "132959.webp"},
-  "Band of Fallen Ambition": {id: 280212, icon: "133427.webp"},
-  "Worldspine Maul": {id: 278427, icon: "7957559.webp"},
-  "Locket of Forbidden Love": {id: 279498, icon: "133292.webp"},
-  "Talons of the Iron Raven": {id: 279503, icon: "132947.webp"},
-  "Twin Fang Mantle": {id: 278660, icon: "135038.webp"},
-  "Stillwater Striders": {id: 278930, icon: "132569.webp"},
-  "The Uncertain Circle": {id: 278945, icon: "133363.webp"},
-  "Idol of Primal Attraction": {id: 278969, icon: "134912.webp"},
-  "Destructive Bindings": {id: 278948, icon: "132600.webp"}
+  "Thaloruun, Crown of the Wild King": {id: 278488, icon: "7813852.webp", q: 4},
+  "Sorlandris": {id: 278477, icon: "7957678.webp", q: 4},
+  "Gloves of Stolen Divinity": {id: 280209, icon: "132959.webp", q: 4},
+  "Band of Fallen Ambition": {id: 280212, icon: "133427.webp", q: 4},
+  "Worldspine Maul": {id: 278427, icon: "7957559.webp", q: 4},
+  "Locket of Forbidden Love": {id: 279498, icon: "133292.webp", q: 4},
+  "Talons of the Iron Raven": {id: 279503, icon: "132947.webp", q: 4},
+  "Twin Fang Mantle": {id: 278660, icon: "135038.webp", q: 4},
+  "Stillwater Striders": {id: 278930, icon: "132569.webp", q: 4},
+  "The Uncertain Circle": {id: 278945, icon: "133363.webp", q: 4},
+  "Idol of Primal Attraction": {id: 278969, icon: "134912.webp", q: 4},
+  "Destructive Bindings": {id: 278948, icon: "132600.webp", q: 4},
+  "Behemoth Bones": {id: 280065, icon: "133718.webp", q: 3},
+  "Blackstone Ring": {id: 17713, icon: "133359.webp", q: 3},
+  "Tuskblade Halberd": {id: 280059, icon: "135131.webp", q: 3},
+  "Lucky Shovelnose Tuft": {id: 280060, icon: "132184.webp", q: 3},
+  "Flamebreak Talisman": {id: 280071, icon: "134396.webp", q: 3},
+  "Mark of Kern": {id: 2262, icon: "133357.webp", q: 3},
+  "Sentimental Locket": {id: 276740, icon: "133300.webp", q: 3},
+  "Defias Enforcer's Chest": {id: 287020, icon: "132723.webp", q: 3},
+  "Defias Enforcer's Legguards": {id: 276746, icon: "134586.webp", q: 3},
+  "Apprentice's Protective Treads": {id: 280078, icon: "132542.webp", q: 3},
+  "Sandstalker Ankleguards": {id: 12470, icon: "132603.webp", q: 3},
+  "Outrider's Gloves": {id: 287010, icon: "132953.webp", q: 3}
 };
 function nameLink(n){
   const it = n ? ITEMS[n] : null;
-  return it && it.id ? `<a href="https://www.wowhead.com/forever/item=${it.id}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n || "—");
+  const qc = it && it.q ? ` class="q${it.q}"` : "";
+  if (it && it.id) return `<a href="https://www.wowhead.com/forever/item=${it.id}" target="_blank" rel="noopener"${qc}>${esc(n)}</a>`;
+  return it && it.q ? `<span${qc}>${esc(n)}</span>` : esc(n || "—");
 }
 const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","Barrow"],["Blackrock Depths","BRD"],["Blackrock Spire","BRS"],["Dire Maul","DM"],["Stratholme","Strat"],["Scholomance","Scholo"],["Blackmaw","Blackmaw"],["Maraudon","Maraudon"],["Onyxia","Onyxia"],["Thousand Needles","Needles"]];
 const FOOT = {
-  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only). Icons: items with a known Icy Veins icon show it; other slots use original drawings. Item names link to Wowhead by item ID. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate.",
+  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only). Icons: items with a known Icy Veins icon show it; other slots use original drawings. Item names link to Wowhead by item ID. Name colours show item quality from Wowhead (purple epic, blue rare, green uncommon, orange legendary); uncoloured names are not checked yet. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate.",
   pre: "Sources: Classic WoW Forever and SixtySim (sims); Coach Carry and RankedBoost (lists). Not used: Wowhead, Method, Mobalytics, Timesaver and ConquestCapped, for the same reasons as Phase 1. SixtySim's pre-raid labels conflict, so its picks carry that caveat. Off-hand is not shown because only RankedBoost lists one. Slot icons are original drawings, not game art. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate."
 };
 const state = {tab:"p1", src:{p1:"all", pre:"all"}, slot:{p1:"Head", pre:"Head"}, max:15};
@@ -566,8 +584,9 @@ function slotView(t, slot){
 function slotBtn(t, slot, right){
   const v = slotView(t, slot);
   const it = v.name ? ITEMS[v.name] : null;
-  const ico = `<span class="ico">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}</span>`;
-  const tx = `<span class="tx"><span class="nm">${esc(v.name || "—")}</span><span class="meta">${esc(v.drop || "source not given")}</span><span class="badges">${v.badges}</span></span>`;
+  const qc = it && it.q ? " q" + it.q : "";
+  const ico = `<span class="ico${qc}">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}</span>`;
+  const tx = `<span class="tx"><span class="nm${qc}">${esc(v.name || "—")}</span><span class="meta">${esc(v.drop || "source not given")}</span><span class="badges">${v.badges}</span></span>`;
   return `<button class="slot${right ? " r" : ""}" data-slot="${esc(slot)}" aria-selected="${state.slot[t] === slot}">${right ? tx + ico : ico + tx}</button>`;
 }
 
