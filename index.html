@@ -120,8 +120,6 @@ table.mx td.miss{color:var(--faint)}
   <p class="kicker">WoW Forever · Feral druid · cat DPS</p>
   <h1>Feral BiS, best estimate</h1>
   <div class="phase" id="phase"></div>
-  <div class="srcbtns" id="srcbtns"></div>
-  <div class="infobar" id="infobar"></div>
   <div id="view"></div>
   <p class="foot" id="foot"></p>
 </div>
@@ -7840,8 +7838,8 @@ document.addEventListener("mouseout", e => {
 });
 const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","Barrow"],["Blackrock Depths","BRD"],["Blackrock Spire","BRS"],["Dire Maul","DM"],["Stratholme","Strat"],["Scholomance","Scholo"],["Blackmaw","Blackmaw"],["Maraudon","Maraudon"],["Onyxia","Onyxia"],["Thousand Needles","Needles"]];
 const FOOT = {
-  p1: "Sources: Classic WoW Forever, SixtySim and Bisbeard (sims); Icy Veins, WoW Forever BiS List and Kovarel (lists). Not used: Wowhead (pages unreadable), Method (no gear listed), Mobalytics (not checked), Timesaver and ConquestCapped (partial snippets only). Icons: items with a known Icy Veins icon show it; other slots use original drawings. Item names link to Wowhead by item ID. Name colours show item quality from Wowhead (purple epic, blue rare, green uncommon, orange legendary); uncoloured names are not checked yet. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate.",
-  pre: "Sources: Classic WoW Forever and SixtySim (sims); Coach Carry and RankedBoost (lists). Not used: Wowhead, Method, Mobalytics, Timesaver and ConquestCapped, for the same reasons as Phase 1. SixtySim's pre-raid labels conflict, so its picks carry that caveat. Off-hand is not shown because only RankedBoost lists one. Slot icons are original drawings, not game art. Layout follows the xnwlk warlock BiS sheet; the code and data here are separate."
+  p1: "Icons: items with a known icon show it; other slots use original drawings. Item names link to their item page. Name colours show item quality (purple epic, blue rare, green uncommon, orange legendary); uncoloured names are not checked yet.",
+  pre: "Icons: items with a known icon show it; other slots use original drawings. Name colours show item quality. Some pre-raid picks carry a labelling caveat. Off-hand is not shown."
 };
 const state = {tab:"p1", src:{p1:"all", pre:"all"}, slot:{p1:"Head", pre:"Head"}, max:15};
 
@@ -7964,17 +7962,14 @@ function infoBoxes(t){
 function simBox(t){
   const sel = state.src[t];
   if (sel === "all" || sel === "matrix")
-    return `<div class="simbox"><div class="lbl">Unanimous slots</div><div class="num">${unanimous(t)}<small>/${SLOTS[t].length}</small></div><div class="note">every source picks the same item</div></div>`;
+    return "";
   const S = srcOf(t, sel);
   if (S.total) return `<div class="simbox"><div class="lbl">Sim DPS</div><div class="num">${fmt(S.total)}</div><div class="note">${esc(S.date)}</div></div>`;
   return `<div class="simbox"><div class="lbl">${S.kind === "sim" ? "Sim, no total given" : "List, no DPS"}</div><div class="num">—</div><div class="note">${esc(S.date)}</div></div>`;
 }
 
 function headSub(t){
-  const sel = state.src[t];
-  if (sel === "all" || sel === "matrix") return `Best estimate across ${SOURCES[t].length} sources`;
-  const S = srcOf(t, sel);
-  return `${S.name} · ${S.meta}`;
+  return "Best estimate per slot";
 }
 
 // What a slot shows in the window for the current source
@@ -7991,12 +7986,10 @@ function slotView(t, slot){
     alts = d ? Math.min(5, d.alts.length) : 0;
     drop = d ? (d.src || (dropFor(t, slot, d.top) || {}).src || "") : "";
   }
-  const agree = name && c.groups[name] ? c.groups[name].length : 0;
   let badges = "";
   if (alts) badges += `<span class="bd v">▼${alts}</span>`;
   const z = zoneTag(drop);
   if (z) badges += `<span class="bd z">${esc(z)}</span>`;
-  if (name) badges += `<span class="bd ${agreeClass({count: agree, n: c.n})}">${agree}/${c.n}</span>`;
   return {name, drop, badges};
 }
 
@@ -8061,48 +8054,40 @@ function maxCtl(){
 function consensusAltRows(t, slot){
   const c = consensus(t, slot);
   const diffs = consensusDiffs(t, slot, c.best, state.max);
-  if (!diffs.all.length) return `<div class="tiny">No sim lists the best-estimate pick, so there are no DPS differences to show.</div>`;
-  if (!diffs.rows.length) return `<div class="tiny">${diffs.hidden ? diffs.hidden + " alternatives are beyond the max DPS loss. Raise it to see them." : "No sim lists an alternative for this slot."}</div>`;
+  if (!diffs.all.length) return `<div class="tiny">No alternatives are recorded for this pick, so there are no DPS differences to show.</div>`;
+  if (!diffs.rows.length) return `<div class="tiny">${diffs.hidden ? diffs.hidden + " alternatives are beyond the max DPS loss. Raise it to see them." : "No alternatives are recorded for this slot."}</div>`;
   const scale = Math.max(1, ...diffs.rows.map(r => -r.delta));
   return diffs.rows.map((r, i) => {
-    const n = groupCount(c, r.name);
     return `<div class="alt"><span class="rk">${i + 1}</span><span class="an">${iconHtml(r.name, slot)}${nameLink(r.name)}</span>` +
       `<span class="av">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span>` +
-      `<div class="bar"><i style="width:${(-r.delta / scale * 100).toFixed(1)}%"></i></div>` +
-      `<div class="ad">${esc(r.from)} sim${n ? " · picked by " + n + " of " + c.n : ""}</div></div>`;
+      `<div class="bar"><i style="width:${(-r.delta / scale * 100).toFixed(1)}%"></i></div></div>`;
   }).join("") + (diffs.hidden ? `<div class="tiny">${diffs.hidden} more not shown. Raise the max DPS loss to see them.</div>` : "");
 }
-
 function consensusPanel(t, slot){
   const c = consensus(t, slot);
   const diffs = consensusDiffs(t, slot, c.best, state.max);
   const top = c.best ? dropFor(t, slot, c.best) : null;
   const others = Object.entries(c.groups).filter(([n]) => n !== c.best).sort((a, b) => b[1].length - a[1].length);
-  let h = `<div class="phead"><h3>${esc(slot)}</h3><span class="hr">${c.count}/${c.n} sources agree</span></div>`;
+  let h = `<div class="phead"><h3>${esc(slot)}</h3></div>`;
   h += `<div class="card"><div class="k">Best estimate</div><div class="n">${nameLink(c.best)}</div>` +
-       `<div class="d">${top ? esc(top.src) + " · " : ""}${c.count} of ${c.n} sources pick this</div></div>`;
+       `<div class="d">${top ? esc(top.src) : ""}</div></div>`;
   if (diffs.ups.length){
-    h += `<div class="card up"><div class="k">Upgrade</div><div class="d">Sims rate these above the best estimate</div>` +
+    h += `<div class="card up"><div class="k">Upgrade</div><div class="d">Rated higher than the best estimate</div>` +
       diffs.ups.map(r => `<div class="alt"><span class="rk"></span><span class="an">${iconHtml(r.name, slot)}${nameLink(r.name)}</span>` +
-        `<span class="av up">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span>` +
-        `<div class="ad">${esc(r.from)} sim · picked by ${groupCount(c, r.name)} of ${c.n}</div></div>`).join("") + `</div>`;
+        `<span class="av up">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span></div>`).join("") + `</div>`;
   }
   h += `<div class="h5">Alternatives, DPS vs best estimate</div>`;
   if (diffs.all.length) h += maxCtl();
   h += `<div id="altlist">${consensusAltRows(t, slot)}</div>`;
   if (others.length){
-    h += `<div class="h5">Other picks</div>` + others.map(([n, who]) => {
+    h += `<div class="h5">Other picks</div>` + others.map(([n]) => {
       const dd = diffs.all.find(r => r.name === n);
-      const dtxt = dd ? " · " + (dd.from === "Bisbeard" ? "≈ " : "") + sgn(dd.delta) + " DPS vs best (" + esc(dd.from) + ")" : "";
-      return `<div class="alt"><span class="rk"></span><span class="an">${iconHtml(n, slot)}${nameLink(n)}</span><span class="av">${who.length}/${c.n}</span>` +
-        `<div class="bar"><i class="n" style="width:${(who.length / c.n * 100).toFixed(1)}%"></i></div>` +
-        `<div class="ad">${esc(who.join(", "))}${dtxt}</div></div>`;
+      const dtxt = dd ? (dd.from === "Bisbeard" ? "≈ " : "") + sgn(dd.delta) + " DPS vs best" : "";
+      return `<div class="alt"><span class="rk"></span><span class="an">${iconHtml(n, slot)}${nameLink(n)}</span><span class="av">${dtxt}</span></div>`;
     }).join("");
   }
-  h += `<div class="tiny">Ties go to the sims. Bars show the share of sources.</div>`;
   return h;
 }
-
 function altList(t, S, slot, d){
   const {rows, hidden} = losses(S, d, state.max);
   if (!rows.length){
@@ -8178,14 +8163,10 @@ function matrixView(t){
 }
 
 function render(){
-  const t = state.tab, sel = state.src[t];
+  const t = state.tab;
   document.getElementById("phase").innerHTML = TABS.map(p =>
     `<button data-phase="${p.id}" aria-selected="${t === p.id}"><span>${esc(p.label)}</span><small>${esc(p.sub)}</small></button>`).join("");
-  document.getElementById("srcbtns").innerHTML = srcButtons(t).map(b =>
-    `<button class="srcbtn" data-src="${esc(b.id)}" aria-pressed="${sel === b.id}">${esc(b.label)}<b>${esc(b.sub)}</b></button>`).join("");
-  document.getElementById("infobar").innerHTML = infoBoxes(t).map(([h, p]) =>
-    `<div class="infobox"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("");
-  document.getElementById("view").innerHTML = sel === "matrix" ? matrixView(t) : mainView(t);
+  document.getElementById("view").innerHTML = mainView(t);
   document.getElementById("foot").textContent = FOOT[t];
 }
 
@@ -8207,10 +8188,9 @@ function refreshAlts(){
 
 if (typeof document !== "undefined"){
   document.addEventListener("click", e => {
-    const el = e.target.closest("[data-phase],[data-src],[data-slot]");
+    const el = e.target.closest("[data-phase],[data-slot]");
     if (!el) return;
     if (el.dataset.phase) state.tab = el.dataset.phase;
-    else if (el.dataset.src) state.src[state.tab] = el.dataset.src;
     else if (el.dataset.slot) state.slot[state.tab] = el.dataset.slot;
     render();
   });
