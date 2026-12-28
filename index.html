@@ -51,7 +51,7 @@ h1{margin:var(--s1) 0 var(--s4);font:700 28px/1.2 var(--display)}
 
 .bd.z.raid{color:var(--raid);border-color:var(--raid)}
 .bd.z.dungeon{color:var(--dungeon);border-color:var(--dungeon)}
-.ench{position:absolute;right:-6px;bottom:-6px;padding:0 4px;border-radius:4px;background:var(--bg);border:1px solid var(--line-strong);color:var(--gold);font-size:10px;line-height:14px;white-space:nowrap}
+.bd.ench{color:var(--gold);border-color:rgba(232,182,90,.4)}
 .q1{color:var(--q1)}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}.q5{color:var(--q5)}
 .tx{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .sub{display:flex;align-items:center;gap:var(--s2);min-width:0}
@@ -7777,19 +7777,19 @@ function nameLink(n){
   return `<span${qc}${di}>${esc(n)}</span>`;
 }
 const ENCH = {
-  "Head": {s: "+8 Agi", n: "Lesser Arcanum of Voracity"},
-  "Back": {s: "+5 Agi", n: "Enchant Cloak - Agility"},
-  "Chest": {s: "+4 All", n: "Enchant Chest - Greater Stats"},
-  "Hands": {s: "+15 Str", n: "Enchant Gloves - Superior Strength"},
-  "Legs": {s: "+8 Agi", n: "Lesser Arcanum of Voracity"},
-  "Feet": {s: "+7 Agi", n: "Agility +7 (name not confirmed)"},
-  "Main hand": {s: "Crusader", n: "Enchant Weapon - Crusader"}
+  "Head": {a: "LOAV", s: "+8 Agi", n: "Lesser Arcanum of Voracity"},
+  "Back": {a: "ECA", s: "+5 Agi", n: "Enchant Cloak - Agility"},
+  "Chest": {a: "ECGS", s: "+4 All", n: "Enchant Chest - Greater Stats"},
+  "Hands": {a: "EGSS", s: "+15 Str", n: "Enchant Gloves - Superior Strength"},
+  "Legs": {a: "LOAV", s: "+8 Agi", n: "Lesser Arcanum of Voracity"},
+  "Feet": {a: "Boots", s: "+7 Agi", n: "Boots enchant, name not confirmed"},
+  "Main hand": {a: "EWC", s: "+100 Str proc", n: "Enchant Weapon - Crusader"}
 };
-const enchBadge = slot => ENCH[slot] ? `<span class="ench" title="${esc(ENCH[slot].n)}">${esc(ENCH[slot].s)}</span>` : "";
+const enchChip = slot => ENCH[slot] ? `<span class="bd ench" title="${esc(ENCH[slot].n)}"><b>${esc(ENCH[slot].a)}</b> ${esc(ENCH[slot].s)}</span>` : "";
 function iconHtml(n, slot){
   const it = lookup(n);
   const qc = it && it.q ? " q" + it.q : "";
-  return `<span class="ico${qc}">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}${enchBadge(slot)}</span>`;
+  return `<span class="ico${qc}">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}</span>`;
 }
 // Hover tooltip: any element with data-item shows its name, stats and effects
 function tipEl(){
@@ -7990,8 +7990,8 @@ function slotBtn(t, slot, right){
   const v = slotView(t, slot);
   const it = v.name ? lookup(v.name) : null;
   const qc = it && it.q ? " q" + it.q : "";
-  const ico = `<span class="ico${qc}">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}${enchBadge(slot)}</span>`;
-  const tx = `<span class="tx"><span class="nm${qc}">${esc(v.name || "—")}</span><span class="sub"><span class="meta">${esc(dropText(v.drop))}</span><span class="badges">${v.badges}</span></span></span>`;
+  const ico = `<span class="ico${qc}">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}</span>`;
+  const tx = `<span class="tx"><span class="nm${qc}">${esc(v.name || "—")}</span><span class="sub"><span class="meta">${esc(dropText(v.drop))}</span><span class="badges">${enchChip(slot)}${v.badges}</span></span></span>`;
   const di = v.name ? ` data-item="${esc(v.name)}"` : "";
   return `<button class="slot${right ? " r" : ""}" data-slot="${esc(slot)}"${di} aria-selected="${state.slot[t] === slot}">${right ? tx + ico : ico + tx}</button>`;
 }
