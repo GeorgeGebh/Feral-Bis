@@ -90,6 +90,9 @@ h1{font:700 28px/1.2 Cinzel,Georgia,serif;margin:4px 0 14px}
 .alt .bar{grid-column:2 / 4;height:4px;background:#2a241a;border-radius:3px;overflow:hidden}
 .alt .bar i{display:block;height:100%;background:linear-gradient(90deg,#a9463e,#e46c5f);border-radius:3px}
 .alt .bar i.n{background:linear-gradient(90deg,#8a6a2a,#e8b65a)}
+.alt .an{display:flex;align-items:center;gap:8px;min-width:0}
+.alt .an .ico{width:26px;height:26px;flex:0 0 26px;border-radius:5px}
+.alt .an .ico svg{width:16px;height:16px}
 .ctl{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:13px}
 .ctl input{flex:1;accent-color:var(--gold)}
 .ctl b{color:var(--gold);min-width:24px;text-align:right}
@@ -7370,6 +7373,11 @@ function nameLink(n){
   if (it && it.id) return `<a href="https://www.wowhead.com/forever/item=${it.id}" target="_blank" rel="noopener"${qc}${di}>${esc(n)}</a>`;
   return `<span${qc}${di}>${esc(n)}</span>`;
 }
+function iconHtml(n, slot){
+  const it = lookup(n);
+  const qc = it && it.q ? " q" + it.q : "";
+  return `<span class="ico${qc}">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}</span>`;
+}
 // Hover tooltip: any element with data-item shows its name, stats and effects
 function tipEl(){
   let el = document.getElementById("tip");
@@ -7636,7 +7644,7 @@ function consensusAltRows(t, slot){
   const scale = Math.max(1, ...diffs.rows.map(r => -r.delta));
   return diffs.rows.map((r, i) => {
     const n = groupCount(c, r.name);
-    return `<div class="alt"><span class="rk">${i + 1}</span><span class="an">${esc(r.name)}</span>` +
+    return `<div class="alt"><span class="rk">${i + 1}</span><span class="an">${iconHtml(r.name, slot)}${nameLink(r.name)}</span>` +
       `<span class="av">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span>` +
       `<div class="bar"><i style="width:${(-r.delta / scale * 100).toFixed(1)}%"></i></div>` +
       `<div class="ad">${esc(r.from)} sim${n ? " · picked by " + n + " of " + c.n : ""}</div></div>`;
@@ -7653,7 +7661,7 @@ function consensusPanel(t, slot){
        `<div class="d">${top ? esc(top.src) + " · " : ""}${c.count} of ${c.n} sources pick this</div></div>`;
   if (diffs.ups.length){
     h += `<div class="card up"><div class="k">Upgrade</div><div class="d">Sims rate these above the best estimate</div>` +
-      diffs.ups.map(r => `<div class="alt"><span class="rk"></span><span class="an">${esc(r.name)}</span>` +
+      diffs.ups.map(r => `<div class="alt"><span class="rk"></span><span class="an">${iconHtml(r.name, slot)}${nameLink(r.name)}</span>` +
         `<span class="av up">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span>` +
         `<div class="ad">${esc(r.from)} sim · picked by ${groupCount(c, r.name)} of ${c.n}</div></div>`).join("") + `</div>`;
   }
@@ -7664,7 +7672,7 @@ function consensusPanel(t, slot){
     h += `<div class="h5">Other picks</div>` + others.map(([n, who]) => {
       const dd = diffs.all.find(r => r.name === n);
       const dtxt = dd ? " · " + (dd.from === "Bisbeard" ? "≈ " : "") + sgn(dd.delta) + " DPS vs best (" + esc(dd.from) + ")" : "";
-      return `<div class="alt"><span class="rk"></span><span class="an">${esc(n)}</span><span class="av">${who.length}/${c.n}</span>` +
+      return `<div class="alt"><span class="rk"></span><span class="an">${iconHtml(n, slot)}${nameLink(n)}</span><span class="av">${who.length}/${c.n}</span>` +
         `<div class="bar"><i class="n" style="width:${(who.length / c.n * 100).toFixed(1)}%"></i></div>` +
         `<div class="ad">${esc(who.join(", "))}${dtxt}</div></div>`;
     }).join("");
