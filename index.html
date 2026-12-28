@@ -12,7 +12,7 @@
   --bg:#0c0a07;--surface:#16130e;--raised:#1f1b14;
   --line:#2f2919;--line-strong:#4a3f28;
   --text:#ece4d2;--muted:#a39878;--faint:#6f6651;
-  --gold:#e8b65a;--good:#8fd694;--bad:#e8726a;
+  --gold:#e8b65a;--good:#8fd694;--bad:#e8726a;--dungeon:#7a9cc6;
   --q1:#ffffff;--q2:#1eff00;--q3:#0070dd;--q4:#a335ee;--q5:#ff8000;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
   --r1:6px;--r2:10px;--r3:14px;
@@ -49,6 +49,8 @@ h1{margin:var(--s1) 0 var(--s4);font:700 28px/1.2 var(--display)}
 .ico.q4{border-color:var(--q4);box-shadow:0 0 10px -3px var(--q4)}
 .ico.q5{border-color:var(--q5);box-shadow:0 0 10px -3px var(--q5)}
 
+.bd.z.raid{color:var(--gold);border-color:var(--gold)}
+.bd.z.dungeon{color:var(--dungeon);border-color:var(--dungeon)}
 .q1{color:var(--q1)}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}.q5{color:var(--q5)}
 .tx{display:flex;flex-direction:column;min-width:0}
 .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -7819,7 +7821,7 @@ const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","BD"],["Blackrock Depths","BRD"
 const state = {tab:"p1", src:{p1:"all", pre:"all"}, slot:{p1:"Head", pre:"Head"}, max:15};
 
 const dropText = s => String(s || "").replace(/^Drop: /, "").replace(/\s*\(([^)]*)\)/g, (m, inner) => zoneTag(inner) ? "" : " · " + inner);
-const zoneChip = s => { const z = zoneTag(s); return z ? ` <span class="bd z">${esc(z)}</span>` : ""; };
+const zoneChip = s => { const z = zoneTag(s); return z ? ` <span class="bd z ${zoneKind(s)}">${esc(z)}</span>` : ""; };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
 const fmt = v => v.toLocaleString("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1});
@@ -7853,6 +7855,8 @@ function agreeClass(c){
   return c.count * 2 >= c.n ? "ag-most" : "ag-split";
 }
 
+const ZONE_KIND = {"Hyjal":"raid","Onyxia":"raid","Thousand Needles":"field"};
+function zoneKind(text){ const hit = ZONES.find(([k]) => text.includes(k)); return hit ? (ZONE_KIND[hit[0]] || "dungeon") : ""; }
 function zoneTag(text){
   if (!text) return "";
   const hit = ZONES.find(([k]) => text.includes(k));
@@ -7965,7 +7969,7 @@ function slotView(t, slot){
   }
   let badges = "";
   const z = zoneTag(drop);
-  if (z) badges += `<span class="bd z">${esc(z)}</span>`;
+  if (z) badges += `<span class="bd z ${zoneKind(drop)}">${esc(z)}</span>`;
   return {name, drop, badges};
 }
 
