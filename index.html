@@ -14,7 +14,7 @@
   --text:#ece4d2;--muted:#a39878;--faint:#6f6651;
   --gold:#e8b65a;--good:#8fd694;--bad:#e8726a;--dungeon:#7a9cc6;--raid:#d4623f;
   --q1:#ffffff;--q2:#1eff00;--q3:#0070dd;--q4:#a335ee;--q5:#ff8000;
-  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s8:64px;
   --r1:6px;--r2:10px;--r3:14px;
   --display:Cinzel,Georgia,serif;
 }
@@ -34,7 +34,7 @@ h1{margin:var(--s1) 0 var(--s4);font:700 28px/1.2 var(--display)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);margin-top:var(--s4);align-items:start}
 .panel{position:sticky;top:var(--s3)}
 
-.slots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,72px);grid-auto-flow:column;column-gap:var(--s6)}
+.slots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,72px);grid-auto-flow:column;column-gap:var(--s8)}
 .col{display:contents}
 .slot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s3);align-items:center;width:100%;height:72px;padding:0 var(--s2);border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .slot.r{grid-template-columns:minmax(0,1fr) 44px;text-align:right}
