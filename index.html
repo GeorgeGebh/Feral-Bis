@@ -7814,7 +7814,7 @@ document.addEventListener("mouseout", e => {
   const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-item]") : null;
   if (!to) tipEl().style.display = "none";
 });
-const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","Barrow"],["Blackrock Depths","BRD"],["Blackrock Spire","BRS"],["Dire Maul","DM"],["Stratholme","Strat"],["Scholomance","Scholo"],["Blackmaw","Blackmaw"],["Maraudon","Maraudon"],["Onyxia","Onyxia"],["Thousand Needles","Needles"]];
+const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","BD"],["Blackrock Depths","BRD"],["Blackrock Spire","BRS"],["Dire Maul","DM"],["Stratholme","Strat"],["Scholomance","Scholo"],["Blackmaw","Blackmaw"],["Maraudon","Maraudon"],["Onyxia","Onyxia"],["Thousand Needles","Needles"]];
 
 const state = {tab:"p1", src:{p1:"all", pre:"all"}, slot:{p1:"Head", pre:"Head"}, max:15};
 
