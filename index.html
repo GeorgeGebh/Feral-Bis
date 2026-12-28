@@ -8,120 +8,98 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0a08;--panel:#15130e;--panel2:#1c1913;--line:#342e22;--line2:#4b402b;--text:#ece4d2;--muted:#a39878;--faint:#6e6450;--gold:#e8b65a;--gold2:#a87b2c;--up:#9fe7a3;--down:#ef7b70;--amber:#f0c25a;--red:#e8726a;--ok:#8fd694}
+:root{
+  --bg:#0c0a07;--surface:#16130e;--raised:#1f1b14;
+  --line:#2f2919;--line-strong:#4a3f28;
+  --text:#ece4d2;--muted:#a39878;--faint:#6f6651;
+  --gold:#e8b65a;--good:#8fd694;--bad:#e8726a;
+  --q1:#ffffff;--q2:#1eff00;--q3:#0070dd;--q4:#a335ee;--q5:#ff8000;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
+  --r1:6px;--r2:10px;--r3:14px;
+  --display:Cinzel,Georgia,serif;
+}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{min-height:100vh;background:radial-gradient(1100px 480px at 50% -140px,#2b2212 0%,transparent 70%),var(--bg)}
-.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 60px}
-.kicker{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin:0}
-h1{font:700 28px/1.2 Cinzel,Georgia,serif;margin:4px 0 14px}
-.phase{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
-.phase button{background:none;border:0;color:var(--muted);padding:8px 18px;border-radius:7px;cursor:pointer;text-align:center;font:inherit;min-width:150px}
-.phase button span{display:block;font-family:Cinzel,Georgia,serif;font-weight:600;font-size:15px}
-.phase button small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:1px}
-.phase button[aria-selected=true]{background:linear-gradient(#e6b65b,#b98a33);color:#1a1205}
-.phase button[aria-selected=true] small{color:#4a3a14}
-.srcbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.srcbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit}
-.srcbtn b{color:var(--muted);font-weight:500;margin-left:8px;font-variant-numeric:tabular-nums}
-.srcbtn[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
-.infobar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.infobox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.infobox h4{margin:0 0 3px;font:600 14px Cinzel,Georgia,serif;color:var(--gold)}
-.infobox p{margin:0;color:var(--muted);font-size:13px}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;margin-top:14px;align-items:start}
-.left{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.lhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.lhead h2{margin:0;font:700 24px Cinzel,Georgia,serif}
-.lhead .sub{color:var(--muted);font-size:13px;margin-top:2px}
-.simbox{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:8px 18px;text-align:center;min-width:220px}
-.simbox .lbl{font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
-.simbox .num{font:700 26px Cinzel,Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
-.simbox .num small{font-size:15px;color:var(--muted)}
-.simbox .note{font-size:12px;color:var(--muted)}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:6px}
+body{min-height:100vh;background:radial-gradient(1100px 480px at 50% -160px,rgba(232,182,90,.10),transparent 70%),var(--bg)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:var(--s5) var(--s4) 64px}
+.kicker{margin:0;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:var(--s1) 0 var(--s4);font:700 28px/1.2 var(--display)}
+
+.phase{display:inline-flex;gap:var(--s1);padding:var(--s1);background:var(--surface);border:1px solid var(--line);border-radius:var(--r2)}
+.phase button{min-width:140px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r1);background:none;color:var(--muted);font:600 15px/1.2 var(--display);cursor:pointer}
+.phase button[aria-selected=true]{background:var(--gold);color:var(--bg)}
+
+.left,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s4)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s4);margin-top:var(--s4);align-items:start}
+.panel{position:sticky;top:var(--s3)}
+
+.slots{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s5)}
 .col{display:flex;flex-direction:column}
-.slot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 6px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.slot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s3);align-items:center;width:100%;padding:var(--s3) var(--s2);border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .slot.r{grid-template-columns:minmax(0,1fr) 44px;text-align:right}
-.slot[aria-selected=true]{background:linear-gradient(90deg,rgba(232,182,90,.14),transparent);border-radius:8px;box-shadow:inset 0 0 0 1px var(--gold2)}
-.slot.r[aria-selected=true]{background:linear-gradient(270deg,rgba(232,182,90,.14),transparent)}
-.ico{width:52px;height:52px;overflow:hidden;border-radius:8px;border:1px solid var(--line2);background:radial-gradient(circle at 50% 30%,#3b301c,#14110b);display:grid;place-items:center}
-.ico svg{width:36px;height:36px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.slot[aria-selected=true]{background:linear-gradient(90deg,rgba(232,182,90,.12),transparent);box-shadow:inset 2px 0 0 var(--gold)}
+.slot.r[aria-selected=true]{background:linear-gradient(270deg,rgba(232,182,90,.12),transparent);box-shadow:inset -2px 0 0 var(--gold)}
+
+.ico{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--raised)}
+.ico svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ico img{width:100%;height:100%;object-fit:cover;display:block}
-.card .n a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint)}
-.card .n a.q1{color:#fff}.card .n a.q2{color:#1eff00}.card .n a.q3{color:#0070dd}.card .n a.q4{color:#a335ee}.card .n a.q5{color:#ff8000}
-.nm.q1{color:#fff}.nm.q2{color:#1eff00}.nm.q3{color:#0070dd}.nm.q4{color:#a335ee}.nm.q5{color:#ff8000}
-.ico.q2{border-color:#1eff00}.ico.q3{border-color:#0070dd}.ico.q4{border-color:#a335ee;box-shadow:0 0 8px -2px #a335ee}.ico.q5{border-color:#ff8000;box-shadow:0 0 8px -2px #ff8000}
-#tip{position:fixed;z-index:60;display:none;max-width:320px;pointer-events:none;background:#0c0a07;border:1px solid #3d3322;border-radius:8px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.6);font-size:13px;line-height:1.4;color:#e8dcc4}
-#tip .tp-n{font-weight:700;font-size:15px;color:#fff}
-#tip .tp-n.q2{color:#1eff00}#tip .tp-n.q3{color:#0070dd}#tip .tp-n.q4{color:#a335ee}#tip .tp-n.q5{color:#ff8000}
-#tip .tp-l{color:#e8dcc4}
-#tip .tp-e{color:#1eff00}
-#tip .tp-d{color:var(--muted)}
-#tip .tp-r{display:flex;justify-content:space-between;gap:12px}
+.ico.q2{border-color:var(--q2)}
+.ico.q3{border-color:var(--q3)}
+.ico.q4{border-color:var(--q4);box-shadow:0 0 10px -3px var(--q4)}
+.ico.q5{border-color:var(--q5);box-shadow:0 0 10px -3px var(--q5)}
+
+.q1{color:var(--q1)}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}.q5{color:var(--q5)}
 .tx{display:flex;flex-direction:column;min-width:0}
-.nm{font-weight:600;color:#cfe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badges{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s1)}
 .slot.r .badges{justify-content:flex-end}
-.bd{font-size:10.5px;line-height:16px;padding:0 6px;border-radius:4px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
-.bd.v{color:#8fc1ff;border-color:#2f4f7a}
-.bd.z{color:#ffb06b;border-color:#6a4220}
-.bd.ag-all{color:var(--ok);border-color:#3c6b41}
-.bd.ag-most{color:var(--amber);border-color:#7a5e22}
-.bd.ag-split{color:var(--red);border-color:#7a3430}
-.panel{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.phead h3{margin:0;font:700 22px Cinzel,Georgia,serif;color:var(--gold)}
-.hr{color:var(--muted);font-size:12px}
-.card{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin-top:10px}
-.card.up{border-color:#2f6b3a}
-.k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.card .n{font-size:16px;font-weight:600;margin-top:2px}
-.card .d{color:var(--muted);font-size:13px;margin-top:2px}
-.alt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:3px 8px;padding:8px 2px;border-top:1px solid var(--line);align-items:center}
-.alt .rk{color:var(--faint);font-size:12px;text-align:center}
-.alt .an{font-weight:500}
-.alt .av{font-variant-numeric:tabular-nums;color:var(--down);white-space:nowrap;font-weight:600;font-size:13px}
-.alt .av.up{color:var(--up)}
-.alt .av.same{color:var(--up)}
-.alt .nf{color:var(--faint);font-weight:400;font-size:12px}
-.alt .ad{grid-column:2 / 4;color:var(--faint);font-size:12px}
-.alt .bar{grid-column:2 / 4;height:4px;background:#2a241a;border-radius:3px;overflow:hidden}
-.alt .bar i{display:block;height:100%;background:linear-gradient(90deg,#a9463e,#e46c5f);border-radius:3px}
-.alt .bar i.n{background:linear-gradient(90deg,#8a6a2a,#e8b65a)}
-.alt .an{display:flex;align-items:center;gap:8px;min-width:0}
-.alt .an .ico{width:26px;height:26px;flex:0 0 26px;border-radius:5px}
+.bd{padding:0 6px;border:1px solid var(--line-strong);border-radius:4px;color:var(--muted);font-size:11px;line-height:16px;white-space:nowrap}
+
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2)}
+.phead h3{margin:0;font:700 22px/1.2 var(--display);color:var(--gold)}
+.card{margin-top:var(--s3);padding:var(--s3);background:var(--raised);border:1px solid var(--line);border-radius:var(--r2)}
+.card.up{border-color:rgba(143,214,148,.35)}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.card .n{margin-top:var(--s1);font-size:16px;font-weight:600}
+.card .n a{text-decoration:none;border-bottom:1px dotted var(--faint)}
+.card .d{margin-top:2px;color:var(--muted);font-size:13px}
+.h5{margin:var(--s4) 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+
+.alt{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:var(--s1) var(--s2);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--line)}
+.alt .rk{text-align:center;color:var(--faint);font-size:12px}
+.alt .an{display:flex;align-items:center;gap:var(--s2);min-width:0;font-weight:500}
+.alt .an .ico{width:28px;height:28px;flex:0 0 28px;border-radius:var(--r1)}
 .alt .an .ico svg{width:16px;height:16px}
-.alt .an a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint)}
-.alt .an a.q1{color:#fff}.alt .an a.q2{color:#1eff00}.alt .an a.q3{color:#0070dd}.alt .an a.q4{color:#a335ee}.alt .an a.q5{color:#ff8000}
-.ctl{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:13px}
+.alt .an a{text-decoration:none;border-bottom:1px dotted var(--faint)}
+.alt .av{white-space:nowrap;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--bad)}
+.alt .av.up{color:var(--good)}
+.alt .bar{grid-column:2 / 4;height:4px;border-radius:2px;background:var(--raised);overflow:hidden}
+.alt .bar i{display:block;height:100%;background:var(--bad)}
+.alt .bar i.n{background:var(--gold)}
+
+.ctl{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);color:var(--muted);font-size:13px}
 .ctl input{flex:1;accent-color:var(--gold)}
-.ctl b{color:var(--gold);min-width:24px;text-align:right}
-.h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:14px 0 2px}
-.tiny{font-size:12px;color:var(--faint);margin-top:10px}
-.matrixbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
-.matrixbox h2{margin:0;font:700 22px Cinzel,Georgia,serif}
-.matrixbox .sub{color:var(--muted);font-size:13px;margin:4px 0 10px}
-.mxwrap{overflow:auto}
-table.mx{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
-table.mx th,table.mx td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-table.mx th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-top:none}
-table.mx td.same{color:var(--ok)}
-table.mx td.diff::before{content:"≠ ";color:var(--red)}
-table.mx td.miss{color:var(--faint)}
-.foot{color:var(--faint);font-size:12px;margin:16px 0 0;max-width:110ch}
-@media (max-width:980px){.main{grid-template-columns:1fr}.panel{position:static}.infobar{grid-template-columns:1fr}}
-@media (max-width:620px){.slots{grid-template-columns:1fr}.slot.r{grid-template-columns:52px minmax(0,1fr);text-align:left}.slot.r .ico{order:-1}.slot.r .badges{justify-content:flex-start}}
+.ctl b{min-width:24px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
+.tiny{margin-top:var(--s3);color:var(--faint);font-size:13px}
+
+#tip{position:fixed;z-index:60;display:none;max-width:320px;padding:var(--s3);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r2);box-shadow:0 12px 32px rgba(0,0,0,.6);color:var(--text);font-size:13px;line-height:1.4;pointer-events:none}
+#tip .tp-n{font-size:15px;font-weight:700}
+#tip .tp-e{color:var(--good)}
+#tip .tp-d{color:var(--muted)}
+#tip .tp-r{display:flex;justify-content:space-between;gap:var(--s3)}
+
+@media (max-width:980px){.main{grid-template-columns:1fr}.panel{position:static}}
+@media (max-width:620px){.slots{grid-template-columns:1fr}.slot.r{grid-template-columns:44px minmax(0,1fr);text-align:left}.slot.r .ico{order:-1}.slot.r .badges{justify-content:flex-start}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">WoW Forever · Feral druid · cat DPS</p>
-  <h1>Feral BiS, best estimate</h1>
+  <p class="kicker">WoW Forever</p>
+  <h1>Feral Druid · Cat DPS</h1>
   <div class="phase" id="phase"></div>
   <div id="view"></div>
-  <p class="foot" id="foot"></p>
 </div>
 <script>
 const TABLABEL = {p1:"Phase 1 raid", pre:"Pre-raid"};
@@ -7837,12 +7815,10 @@ document.addEventListener("mouseout", e => {
   if (!to) tipEl().style.display = "none";
 });
 const ZONES = [["Hyjal","Hyjal"],["Barrow Deeps","Barrow"],["Blackrock Depths","BRD"],["Blackrock Spire","BRS"],["Dire Maul","DM"],["Stratholme","Strat"],["Scholomance","Scholo"],["Blackmaw","Blackmaw"],["Maraudon","Maraudon"],["Onyxia","Onyxia"],["Thousand Needles","Needles"]];
-const FOOT = {
-  p1: "Icons: items with a known icon show it; other slots use original drawings. Item names link to their item page. Name colours show item quality (purple epic, blue rare, green uncommon, orange legendary); uncoloured names are not checked yet.",
-  pre: "Icons: items with a known icon show it; other slots use original drawings. Name colours show item quality. Some pre-raid picks carry a labelling caveat. Off-hand is not shown."
-};
+
 const state = {tab:"p1", src:{p1:"all", pre:"all"}, slot:{p1:"Head", pre:"Head"}, max:15};
 
+const dropText = s => String(s || "").replace(/^Drop: /, "");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
 const fmt = v => v.toLocaleString("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1});
@@ -7987,9 +7963,7 @@ function slotView(t, slot){
     drop = d ? (d.src || (dropFor(t, slot, d.top) || {}).src || "") : "";
   }
   let badges = "";
-  if (alts) badges += `<span class="bd v">▼${alts}</span>`;
   const z = zoneTag(drop);
-  if (z) badges += `<span class="bd z">${esc(z)}</span>`;
   return {name, drop, badges};
 }
 
@@ -7998,7 +7972,7 @@ function slotBtn(t, slot, right){
   const it = v.name ? lookup(v.name) : null;
   const qc = it && it.q ? " q" + it.q : "";
   const ico = `<span class="ico${qc}">${it && it.icon ? `<img src="https://static.icy-veins.com/wp/static/icydb/wowf/icons/${it.icon}" alt="" loading="lazy">` : ICON[slot]}</span>`;
-  const tx = `<span class="tx"><span class="nm${qc}">${esc(v.name || "—")}</span><span class="meta">${esc(v.drop || "source not given")}</span><span class="badges">${v.badges}</span></span>`;
+  const tx = `<span class="tx"><span class="nm${qc}">${esc(v.name || "—")}</span><span class="meta">${esc(dropText(v.drop))}</span><span class="badges">${v.badges}</span></span>`;
   const di = v.name ? ` data-item="${esc(v.name)}"` : "";
   return `<button class="slot${right ? " r" : ""}" data-slot="${esc(slot)}"${di} aria-selected="${state.slot[t] === slot}">${right ? tx + ico : ico + tx}</button>`;
 }
@@ -8048,20 +8022,20 @@ function consensusDiffs(t, slot, X, max){
 function groupCount(c, name){ return c.groups[name] ? c.groups[name].length : 0; }
 
 function maxCtl(){
-  return `<div class="ctl">Max DPS loss <input type="range" id="maxloss" min="0" max="40" step="1" value="${state.max}"><b id="maxval">${state.max}</b></div>`;
+  return `<div class="ctl">Max loss <input type="range" id="maxloss" min="0" max="40" step="1" value="${state.max}"><b id="maxval">${state.max}</b></div>`;
 }
 
 function consensusAltRows(t, slot){
   const c = consensus(t, slot);
   const diffs = consensusDiffs(t, slot, c.best, state.max);
-  if (!diffs.all.length) return `<div class="tiny">No alternatives are recorded for this pick, so there are no DPS differences to show.</div>`;
-  if (!diffs.rows.length) return `<div class="tiny">${diffs.hidden ? diffs.hidden + " alternatives are beyond the max DPS loss. Raise it to see them." : "No alternatives are recorded for this slot."}</div>`;
+  if (!diffs.all.length) return `<div class="tiny">No alternatives listed.</div>`;
+  if (!diffs.rows.length) return `<div class="tiny">${diffs.hidden ? diffs.hidden + " hidden by max loss" : "No alternatives listed."}</div>`;
   const scale = Math.max(1, ...diffs.rows.map(r => -r.delta));
   return diffs.rows.map((r, i) => {
     return `<div class="alt"><span class="rk">${i + 1}</span><span class="an">${iconHtml(r.name, slot)}${nameLink(r.name)}</span>` +
       `<span class="av">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span>` +
       `<div class="bar"><i style="width:${(-r.delta / scale * 100).toFixed(1)}%"></i></div></div>`;
-  }).join("") + (diffs.hidden ? `<div class="tiny">${diffs.hidden} more not shown. Raise the max DPS loss to see them.</div>` : "");
+  }).join("") + (diffs.hidden ? `<div class="tiny">${diffs.hidden} hidden by max loss</div>` : "");
 }
 function consensusPanel(t, slot){
   const c = consensus(t, slot);
@@ -8070,13 +8044,13 @@ function consensusPanel(t, slot){
   const others = Object.entries(c.groups).filter(([n]) => n !== c.best).sort((a, b) => b[1].length - a[1].length);
   let h = `<div class="phead"><h3>${esc(slot)}</h3></div>`;
   h += `<div class="card"><div class="k">Best estimate</div><div class="n">${nameLink(c.best)}</div>` +
-       `<div class="d">${top ? esc(top.src) : ""}</div></div>`;
+       `<div class="d">${top ? esc(dropText(top.src)) : ""}</div></div>`;
   if (diffs.ups.length){
-    h += `<div class="card up"><div class="k">Upgrade</div><div class="d">Rated higher than the best estimate</div>` +
+    h += `<div class="card up"><div class="k">Upgrades</div>` +
       diffs.ups.map(r => `<div class="alt"><span class="rk"></span><span class="an">${iconHtml(r.name, slot)}${nameLink(r.name)}</span>` +
         `<span class="av up">${r.from === "Bisbeard" ? "≈ " : ""}${sgn(r.delta)} DPS</span></div>`).join("") + `</div>`;
   }
-  h += `<div class="h5">Alternatives, DPS vs best estimate</div>`;
+  h += `<div class="h5">Alternatives</div>`;
   if (diffs.all.length) h += maxCtl();
   h += `<div id="altlist">${consensusAltRows(t, slot)}</div>`;
   if (others.length){
@@ -8100,7 +8074,7 @@ function altList(t, S, slot, d){
     return `<div class="alt"><span class="rk">${i + 1}</span>` +
       `<span class="an">${esc(r.name)}${z ? ` <span class="bd z">${esc(z)}</span>` : ""}</span>` +
       `<span class="av">${valText(S, r.val)}</span>${bar}<div class="ad">${srcText(t, slot, r.name, r.own)}</div></div>`;
-  }).join("") + (hidden ? `<div class="tiny">${hidden} more not shown. Raise the max DPS loss to see them.</div>` : "");
+  }).join("") + (hidden ? `<div class="tiny">${hidden} hidden by max loss</div>` : "");
 }
 
 function sourcePanel(t, slot, sel){
@@ -8119,7 +8093,7 @@ function sourcePanel(t, slot, sel){
         `<span class="av up">${sgn(a[1])} DPS</span><div class="ad">${srcText(t, slot, a[0], a[2])}</div></div>`).join("") + `</div>`;
   }
   if (d.alts.length){
-    if (hasNum) h += `<div class="ctl">Max DPS loss <input type="range" id="maxloss" min="0" max="40" step="1" value="${state.max}"><b id="maxval">${state.max}</b></div>`;
+    if (hasNum) h += `<div class="ctl">Max loss <input type="range" id="maxloss" min="0" max="40" step="1" value="${state.max}"><b id="maxval">${state.max}</b></div>`;
     h += `<div class="h5">Alternatives</div><div id="altlist">${altList(t, S, slot, d)}</div>`;
   }
   h += `<div class="h5">Other sources' #1</div>` + SOURCES[t].filter(o => o.id !== S.id).map(o => {
@@ -8140,7 +8114,6 @@ function panel(t, slot){
 
 function mainView(t){
   return `<div class="main"><section class="left">` +
-    `<div class="lhead"><div><h2>Feral cat DPS</h2><div class="sub">${esc(headSub(t))}</div></div>${simBox(t)}</div>` +
     `<div class="slots"><div class="col">${LEFT.map(s => slotBtn(t, s, false)).join("")}</div>` +
     `<div class="col">${RIGHT.map(s => slotBtn(t, s, true)).join("")}</div></div>` +
     `</section><aside class="panel" id="panel">${panel(t, state.slot[t])}</aside></div>`;
@@ -8165,9 +8138,8 @@ function matrixView(t){
 function render(){
   const t = state.tab;
   document.getElementById("phase").innerHTML = TABS.map(p =>
-    `<button data-phase="${p.id}" aria-selected="${t === p.id}"><span>${esc(p.label)}</span><small>${esc(p.sub)}</small></button>`).join("");
+    `<button data-phase="${p.id}" aria-selected="${t === p.id}">${esc(p.label)}</button>`).join("");
   document.getElementById("view").innerHTML = mainView(t);
-  document.getElementById("foot").textContent = FOOT[t];
 }
 
 // Slider changes update only the alternatives list, so the slider keeps focus while dragging
